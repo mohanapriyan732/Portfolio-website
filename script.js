@@ -487,6 +487,7 @@ const projectCaseStudies = {
 };
 
 const projectDialog = document.getElementById('project-dialog');
+const projectDialogBody = document.querySelector('.project-dialog-body');
 const dialogImage = document.getElementById('dialog-image');
 const dialogTechnologies = document.getElementById('dialog-technologies');
 const dialogSections = document.getElementById('dialog-sections');
@@ -494,6 +495,19 @@ let currentProject = null;
 let currentImageIndex = 0;
 let dialogCloseTimer = 0;
 let pendingTechnologyId = null;
+
+function lockProjectPageScroll() {
+    const root = document.documentElement;
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.setProperty('--project-dialog-scrollbar-width', `${scrollbarWidth}px`);
+    root.classList.add('project-dialog-open');
+}
+
+function unlockProjectPageScroll() {
+    const root = document.documentElement;
+    root.classList.remove('project-dialog-open');
+    root.style.removeProperty('--project-dialog-scrollbar-width');
+}
 
 function renderProjectImage() {
     const images = currentProject.images;
@@ -566,11 +580,13 @@ function openProjectCaseStudy(id) {
     document.getElementById('dialog-live').href = project.live;
     document.getElementById('dialog-github').href = project.github;
     if (techSceneInitialized) layoutTechnologyScene();
+    lockProjectPageScroll();
     if (typeof projectDialog.showModal === 'function') {
         projectDialog.showModal();
     } else {
         projectDialog.setAttribute('open', '');
     }
+    projectDialogBody.scrollTop = 0;
     document.getElementById('dialog-close').focus();
 }
 
@@ -602,12 +618,10 @@ projectDialog.addEventListener('cancel', (event) => {
     event.preventDefault();
     closeProjectCaseStudy();
 });
-projectDialog.addEventListener('click', (event) => {
-    if (event.target === projectDialog) closeProjectCaseStudy();
-});
 projectDialog.addEventListener('close', () => {
     clearTimeout(dialogCloseTimer);
     projectDialog.classList.remove('is-closing');
+    unlockProjectPageScroll();
     projectTechnologyIds = [];
     if (techSceneInitialized) layoutTechnologyScene();
     if (pendingTechnologyId) {
