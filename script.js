@@ -99,6 +99,47 @@ if ('IntersectionObserver' in window) {
 
 document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
+const contactEmailLink = document.getElementById('contact-email-link');
+const copyEmailButton = document.getElementById('copy-email-button');
+const copyEmailStatus = document.getElementById('copy-email-status');
+let copyEmailStatusTimer = 0;
+
+copyEmailButton.addEventListener('click', async () => {
+    const email = contactEmailLink.getAttribute('href').replace(/^mailto:/i, '');
+
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(email);
+        } else {
+            const emailInput = document.createElement('textarea');
+            emailInput.value = email;
+            emailInput.setAttribute('readonly', '');
+            emailInput.style.position = 'fixed';
+            emailInput.style.opacity = '0';
+            document.body.append(emailInput);
+            let copied = false;
+            try {
+                emailInput.select();
+                copied = document.execCommand('copy');
+            } finally {
+                emailInput.remove();
+            }
+            if (!copied) throw new Error('Clipboard copy was rejected by the browser.');
+        }
+
+        copyEmailStatus.textContent = 'Email copied!';
+    } catch (error) {
+        console.error('Unable to copy email address to the clipboard.', error);
+        copyEmailStatus.textContent = 'Could not copy email. Please use Email Me.';
+    }
+
+    copyEmailStatus.hidden = false;
+    window.clearTimeout(copyEmailStatusTimer);
+    copyEmailStatusTimer = window.setTimeout(() => {
+        copyEmailStatus.hidden = true;
+    }, 2400);
+});
+
 const technologyData = [
     { id: 'python', label: 'Python', category: 'Programming', description: 'A programming language used across the portfolio’s AI, backend, and data projects.', related: ['flask', 'langchain', 'gemini', 'colab', 'huggingface'] },
     { id: 'cpp', label: 'C++', category: 'Programming', description: 'A programming language studied alongside data structures and problem-solving.', related: ['javascript', 'python'] },
