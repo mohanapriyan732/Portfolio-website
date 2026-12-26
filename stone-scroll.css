@@ -1,5 +1,4 @@
-/* Stone House Scroll Hero · @systra-tools (MIT) — white & gold 3D edition
-   Scroll-driven story + sticky project gallery, using the portfolio's own content. */
+/* Interactive 3D Story layer — ivory & champagne-gold edition */
 
 .stone-house {
     --sh-ink: #1b1814;
@@ -37,50 +36,61 @@
     border-bottom: 1px solid rgba(184, 146, 74, 0.28);
 }
 
-.stone-house .sh-backdrops,
-.stone-house .sh-exposure,
-.stone-house .sh-handover,
-.stone-house .sh-grain {
+.stone-house .ab3d-canvas-host {
     position: absolute;
     inset: 0;
+    z-index: 1;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.stone-house .ab3d-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.stone-house .ab3d-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
     pointer-events: none;
-}
-
-.stone-house .sh-backdrop {
-    position: absolute;
-    inset: 0;
-    background-position: center;
-    background-size: cover;
-    opacity: 0;
-    filter: saturate(0.65) brightness(1.02) contrast(1);
-    transform-origin: 56% 46%;
-    will-change: opacity, transform;
-}
-
-.stone-house .sh-exposure {
     background:
-        linear-gradient(90deg, rgba(250, 248, 243, 0.94) 0%, rgba(250, 248, 243, 0.82) 38%, rgba(250, 248, 243, 0.18) 76%, rgba(250, 248, 243, 0.34) 100%),
-        linear-gradient(180deg, rgba(250, 248, 243, 0.5) 0%, rgba(250, 248, 243, 0.14) 45%, rgba(250, 248, 243, 0.85) 100%);
-    opacity: 0.86;
+        linear-gradient(90deg, rgba(250, 248, 243, 0.92) 0%, rgba(250, 248, 243, 0.72) 28%, rgba(250, 248, 243, 0.08) 54%, rgba(250, 248, 243, 0) 100%),
+        linear-gradient(180deg, rgba(250, 248, 243, 0.45) 0%, rgba(250, 248, 243, 0) 20%, rgba(250, 248, 243, 0) 80%, rgba(250, 248, 243, 0.65) 100%);
 }
 
 .stone-house .sh-handover {
-    top: auto;
-    height: 32%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: 22%;
     opacity: 0;
-    background: linear-gradient(to bottom, rgba(250, 248, 243, 0) 0%, rgba(250, 248, 243, 0.8) 72%, rgb(250, 248, 243) 100%);
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(250, 248, 243, 0) 0%, rgba(246, 241, 231, 0.88) 76%, rgb(246, 241, 231) 100%);
 }
 
-.stone-house .sh-grain {
-    opacity: 0.28;
-    background-repeat: repeat;
-    image-rendering: pixelated;
-    z-index: 4;
+.stone-house .ab3d-fallback {
+    position: absolute;
+    z-index: 6;
+    top: 50%;
+    right: var(--sh-edge);
+    transform: translateY(-50%);
+    max-width: 300px;
+    padding: 16px 20px;
+    border: 1px solid rgba(184, 146, 74, 0.4);
+    border-radius: 12px;
+    background: rgba(255, 253, 249, 0.96);
+    font-size: 13px;
+    color: var(--sh-muted);
 }
 
 .stone-house .sh-part {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
     transform-style: preserve-3d;
 }
@@ -94,8 +104,8 @@
     display: block;
     overflow: hidden;
     overflow: clip;
-    padding: 0.12em 0.14em 0.2em;
-    margin: -0.12em -0.14em -0.2em;
+    padding: 0.08em 0.12em 0.14em;
+    margin: -0.08em -0.12em -0.14em;
 }
 
 .stone-house .sh-zi {
@@ -104,15 +114,20 @@
 
 .stone-house .sh-left {
     left: var(--sh-edge);
-    right: clamp(24px, 8vw, 140px);
+    max-width: min(520px, 46vw);
+}
+
+.stone-house .sh-mid {
+    top: 50%;
+    margin-top: -120px;
 }
 
 .stone-house .sh-bottom {
-    bottom: clamp(80px, 13svh, 150px);
+    bottom: clamp(148px, 21svh, 210px);
 }
 
 .stone-house .sh-top {
-    top: clamp(120px, 18svh, 210px);
+    top: clamp(118px, 16svh, 175px);
 }
 
 .stone-house .sh-small {
@@ -126,99 +141,68 @@
 }
 
 .stone-house .sh-big {
-    margin: 18px 0 0;
+    margin: 14px 0 0;
     font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 500;
-    font-size: clamp(46px, 6.4vw, 108px);
+    font-size: clamp(40px, 4.8vw, 78px);
     line-height: 1.02;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     color: var(--sh-ink);
-    text-shadow: 0 4px 30px rgba(255, 253, 249, 0.8);
 }
 
 .stone-house .sh-note {
-    max-width: 54ch;
-    margin: 20px 0 0;
+    max-width: 44ch;
+    margin: 18px 0 0;
     padding-top: 14px;
-    border-top: 1px solid rgba(184, 146, 74, 0.5);
-    font-size: clamp(14px, 1.15vw, 17px);
+    border-top: 1px solid rgba(184, 146, 74, 0.48);
+    font-size: clamp(14px, 1.05vw, 16px);
     line-height: 1.65;
     color: #2d2720;
-    text-shadow: 0 1px 16px rgba(255, 253, 249, 0.95);
 }
 
 .stone-house .sh-beat {
     opacity: 0;
-    will-change: opacity, transform, filter;
+    will-change: opacity, transform;
 }
 
 .stone-house .sh-frame-bar {
     position: absolute;
-    z-index: 3;
+    z-index: 4;
     left: var(--sh-edge);
     right: var(--sh-edge);
-    top: clamp(22px, 3.5svh, 40px);
+    top: calc(var(--header-height, 76px) + 10px);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(184, 146, 74, 0.32);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(184, 146, 74, 0.28);
     color: #5d5549;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    pointer-events: none;
 }
 
 .stone-house .sh-frame-bar b {
     color: #9d7733;
 }
 
-.stone-house .sh-index {
+.stone-house .sh-scroll-cue {
     position: absolute;
-    z-index: 3;
+    z-index: 4;
     right: var(--sh-edge);
-    top: 50%;
-    translate: 0 -50%;
-    display: grid;
-    gap: 14px;
-    color: #4a4238;
-    font-size: 11px;
+    top: calc(var(--header-height, 76px) + 46px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #6d6254;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    text-shadow: 0 1px 12px rgba(255, 253, 249, 0.98);
-}
-
-.stone-house .sh-index span {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid transparent;
-    transition: color 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1), border-color 450ms ease;
-}
-
-.stone-house .sh-index span[data-on="true"] {
-    color: #8d6b2d;
-    border-bottom-color: var(--accent);
-    transform: translateX(-6px);
-}
-
-.stone-house .sh-scroll-cue {
-    position: absolute;
-    z-index: 3;
-    left: var(--sh-edge);
-    bottom: clamp(22px, 3.5svh, 40px);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #6d6254;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-decoration: none;
     transition: opacity 400ms ease, color 300ms ease;
 }
 
@@ -227,224 +211,237 @@
 .stone-house .sh-scroll-cue span {
     display: inline-grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
-    border: 1px solid var(--border);
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(184, 146, 74, 0.45);
     border-radius: 50%;
-    background: var(--surface);
+    background: rgba(255, 253, 249, 0.92);
 }
 
-/* ---------- sticky 3D project gallery ---------- */
-.stone-house .sh-house {
-    position: relative;
-    height: calc(100svh + (var(--sh-project-count, 6) - 1) * 70svh);
-    background: linear-gradient(180deg, #f6f1e7 0%, #faf8f3 100%);
-    perspective: 1600px;
-}
-
-.stone-house .sh-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: clamp(32px, 5vw, 100px);
-    align-items: center;
-    padding: clamp(28px, 7svh, 88px) var(--sh-edge);
-    transform-style: preserve-3d;
-}
-
-.stone-house .sh-window-pane {
-    position: relative;
-    height: min(70svh, 50vw);
-    overflow: hidden;
-    border: 1px solid var(--accent);
-    border-radius: 16px;
-    background: #fffdf9;
-    transform-origin: 50% 60%;
-    box-shadow: 0 0 0 8px rgba(184, 146, 74, 0.08), 0 40px 90px -50px rgba(70, 52, 20, 0.45);
-}
-
-.stone-house .sh-sheet {
+/* ---------- Collapsible Bottom-Center 3D Control Dock (no backdrop-filter over WebGL) ---------- */
+.stone-house .ab3d-dock {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
-    will-change: transform;
-}
-
-.stone-house .sh-sheet img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: #fffdf9;
-    will-change: transform;
-}
-
-.stone-house .sh-sheet-shadow {
-    position: absolute;
-    inset: 0;
-    background: #f3ecde;
-    opacity: 0;
-}
-
-.stone-house .sh-index-panel {
-    transform: translateZ(40px);
-}
-
-.stone-house .sh-index-panel > .sh-small {
-    color: #9d7733;
-}
-
-.stone-house .sh-names {
-    display: grid;
-    gap: 2px;
-    margin: 22px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.stone-house .sh-name {
+    z-index: 5;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(860px, 94vw);
     display: flex;
-    align-items: baseline;
-    gap: 16px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(24px, 2.5vw, 42px);
-    font-weight: 500;
-    line-height: 1.14;
-    letter-spacing: -0.03em;
-    color: rgba(27, 24, 20, 0.24);
-    transition: color 600ms ease, font-weight 600ms ease;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.stone-house .sh-name small {
-    min-width: 2.2em;
-    font-family: Inter, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: #b8924a;
+.stone-house .ab3d-dock.is-collapsed {
+    transform: translate(-50%, calc(100% - 34px));
 }
 
-.stone-house .sh-name[data-on="true"] {
-    color: var(--sh-ink);
-    font-weight: 600;
-}
-
-.stone-house .sh-descriptions {
-    display: grid;
-    max-width: 40ch;
-    margin-top: clamp(24px, 4svh, 44px);
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-}
-
-.stone-house .sh-descriptions p {
-    grid-area: 1 / 1;
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--sh-muted);
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-    transition: opacity 400ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stone-house .sh-descriptions p[data-on="true"] {
-    opacity: 1;
-    transform: none;
-    transition-delay: 100ms;
-}
-
-.stone-house .sh-request {
+.stone-house .ab3d-dock-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin-top: clamp(30px, 5svh, 56px);
-    padding: 13px 22px;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    background: var(--gold-gradient);
-    color: #fffdf9;
-    font-size: 14px;
+    gap: 7px;
+    padding: 5px 14px;
+    border: 1px solid rgba(184, 146, 74, 0.42);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: rgba(255, 253, 249, 0.94);
+    color: #6f5629;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.stone-house .ab3d-dock-toggle:hover {
+    color: #1b1814;
+    background: #fffdf9;
+}
+
+.stone-house .ab3d-dock-chevron {
+    display: inline-block;
+    transition: transform 300ms ease;
+}
+
+.stone-house .ab3d-dock.is-collapsed .ab3d-dock-chevron {
+    transform: rotate(180deg);
+}
+
+.stone-house .ab3d-dock-panel {
+    width: 100%;
+    border: 1px solid rgba(184, 146, 74, 0.42);
+    border-radius: 14px;
+    background: rgba(255, 253, 249, 0.95);
+    box-shadow: 0 22px 48px -28px rgba(56, 42, 18, 0.38);
+    overflow: hidden;
+}
+
+.stone-house .ab3d-progress-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(184, 146, 74, 0.18);
+}
+
+.stone-house .ab3d-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #b8924a, #dfc07f, #8d6b2d);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.stone-house .ab3d-dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(184, 146, 74, 0.18);
+}
+
+.stone-house .ab3d-dock-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.stone-house .ab3d-dock-tab {
+    padding: 6px 12px;
+    border: 1px solid rgba(184, 146, 74, 0.24);
+    border-radius: 8px;
+    background: transparent;
+    color: #5d5549;
+    font-family: inherit;
+    font-size: 11px;
     font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 14px 30px -16px rgba(141, 107, 45, 0.7);
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
-.stone-house .sh-request:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 34px -14px rgba(141, 107, 45, 0.8);
+.stone-house .ab3d-dock-tab:hover {
+    color: #1b1814;
+    border-color: rgba(184, 146, 74, 0.6);
 }
 
-.stone-house .sh-request svg {
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+.stone-house .ab3d-dock-tab[data-on="true"] {
+    background: #1b1814;
+    border-color: #1b1814;
+    color: #faf8f3;
 }
 
-.stone-house .sh-request:hover svg { transform: translateX(3px); }
+.stone-house .ab3d-dock-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.stone-house .ab3d-action-btn {
+    padding: 6px 12px;
+    border: 1px solid #b8924a;
+    border-radius: 8px;
+    background: #fffdf9;
+    color: #8d6b2d;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.stone-house .ab3d-action-btn:hover,
+.stone-house .ab3d-action-btn[aria-pressed="true"] {
+    background: #b8924a;
+    color: #fffdf9;
+}
+
+.stone-house .ab3d-info-bar {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 9px 14px 11px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.stone-house .ab3d-info-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9d7733;
+    flex-shrink: 0;
+}
+
+.stone-house .ab3d-info-title {
+    font-weight: 600;
+    color: #1b1814;
+}
+
+.stone-house .ab3d-info-body {
+    color: #5d5549;
+}
 
 /* Reduced motion / ?still */
 .stone-house.sh-calm .sh-segment { height: 100svh; }
 .stone-house.sh-calm .sh-frame { position: relative; }
 .stone-house.sh-calm .sh-handover { opacity: 1; }
-.stone-house.sh-calm .sh-house {
-    height: auto;
-    padding: 100px var(--sh-edge);
-}
-.stone-house.sh-calm .sh-stage {
-    position: relative;
-    height: auto;
-    display: grid;
-    gap: 48px;
-}
-.stone-house.sh-calm .sh-window-pane {
-    height: auto;
-    display: grid;
-    gap: 24px;
-    border: 0;
-    background: none;
-    box-shadow: none;
-}
-.stone-house.sh-calm .sh-sheet {
-    position: relative;
-    inset: auto;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    aspect-ratio: 16 / 10;
-}
-.stone-house.sh-calm .sh-sheet:nth-child(n + 2) { display: none; }
 
 @media (max-width: 900px) {
     .stone-house .sh-segment { height: 380svh; }
-    .stone-house .sh-index { display: none; }
-    .stone-house .sh-big { font-size: clamp(38px, 9vw, 68px); }
-    .stone-house .sh-house { height: calc(100svh + (var(--sh-project-count, 6) - 1) * 58svh); }
-    .stone-house .sh-stage {
-        grid-template-columns: minmax(0, 1fr);
-        align-content: center;
-        gap: 20px;
-        padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    .stone-house .ab3d-scrim {
+        background:
+            linear-gradient(180deg, rgba(250, 248, 243, 0.94) 0%, rgba(250, 248, 243, 0.78) 28%, rgba(250, 248, 243, 0.08) 54%, rgba(250, 248, 243, 0.35) 100%);
     }
-    .stone-house .sh-window-pane { height: 40svh; }
-    .stone-house .sh-index-panel { transform: none; }
-    .stone-house .sh-names {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 4px 12px;
-        margin-top: 14px;
+    .stone-house .sh-frame-bar span:last-child { display: none; }
+    .stone-house .sh-scroll-cue { display: none; }
+    .stone-house .sh-left {
+        left: 20px;
+        right: 20px;
+        max-width: none;
     }
-    .stone-house .sh-name { gap: 8px; font-size: 16px; }
-    .stone-house .sh-name small { min-width: 0; font-size: 10px; }
-    .stone-house .sh-descriptions { margin-top: 14px; padding-top: 12px; }
-    .stone-house .sh-descriptions p { font-size: 14px; }
-    .stone-house .sh-request { margin-top: 18px; }
+    .stone-house .sh-mid {
+        top: calc(var(--header-height, 70px) + 54px);
+        margin-top: 0;
+    }
+    .stone-house .sh-big { font-size: clamp(32px, 8vw, 48px); }
+    .stone-house .sh-note {
+        margin-top: 10px;
+        padding-top: 10px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .stone-house .ab3d-dock {
+        bottom: 12px;
+        width: calc(100vw - 24px);
+    }
+    .stone-house .ab3d-dock-row {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+    .stone-house .ab3d-dock-tab {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+    .stone-house .ab3d-info-bar {
+        padding: 7px 10px 9px;
+        gap: 4px 10px;
+        font-size: 11px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stone-house .sh-name,
-    .stone-house .sh-descriptions p,
-    .stone-house .sh-request,
-    .stone-house .sh-request svg { transition: none; }
+    .stone-house .ab3d-dock,
+    .stone-house .ab3d-dock-chevron,
+    .stone-house .ab3d-dock-tab,
+    .stone-house .ab3d-action-btn { transition: none; }
 }

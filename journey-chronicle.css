@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Upgraded Journey Section — Editorial Chronicle & Interactive Chapter Rail
+   Complements the ivory (#faf8f3), charcoal (#1b1814), champagne-gold (#b8924a)
+   portfolio aesthetic without repeating the old stacked <details> accordion.
+   ========================================================================== */
+
+.journey-chronicle {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.55fr);
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+    align-items: start;
+}
+
+/* Left rail: interactive champagne-gold spine */
+.jc-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 26px;
+}
+
+.jc-rail-line {
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: rgba(27, 24, 20, 0.14);
+}
+
+.jc-rail-progress {
+    position: absolute;
+    left: 6px;
+    top: 14px;
+    width: 3px;
+    height: calc(100% - 28px);
+    background: linear-gradient(180deg, #b8924a, #dfbe78);
+    border-radius: 999px;
+    transform-origin: top center;
+    transform: scaleY(0.2);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jc-step {
+    position: relative;
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(27, 24, 20, 0.68);
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.jc-step::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    background: #faf8f3;
+    border: 2px solid rgba(27, 24, 20, 0.28);
+    transform: translateY(-50%);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.jc-step:hover,
+.jc-step:focus-visible {
+    background: rgba(255, 253, 249, 0.85);
+    border-color: rgba(184, 146, 74, 0.3);
+    color: #1b1814;
+    outline: none;
+}
+
+.jc-step.is-active,
+.jc-step[aria-selected="true"] {
+    background: #fffdf9;
+    border-color: rgba(184, 146, 74, 0.55);
+    color: #1b1814;
+    box-shadow: 0 16px 34px -22px rgba(27, 24, 20, 0.28);
+    transform: translateX(4px);
+}
+
+.jc-step.is-active::before,
+.jc-step[aria-selected="true"]::before {
+    background: #b8924a;
+    border-color: #1b1814;
+    transform: translateY(-50%) scale(1.2);
+}
+
+.jc-step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #8d6b2d;
+}
+
+.jc-step-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: inherit;
+}
+
+.jc-step-sub {
+    grid-column: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(27, 24, 20, 0.5);
+}
+
+/* Right spread: museum monograph folio card */
+.jc-stage {
+    position: relative;
+    min-height: 410px;
+    border-radius: 22px;
+    border: 1px solid rgba(184, 146, 74, 0.4);
+    background:
+        radial-gradient(ellipse 90% 80% at 92% 10%, rgba(223, 190, 120, 0.14), transparent 55%),
+        linear-gradient(155deg, #fffdf9 0%, #f7f2e7 100%);
+    padding: clamp(1.75rem, 3.6vw, 2.85rem);
+    box-shadow: 0 30px 70px -32px rgba(27, 24, 20, 0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.jc-watermark {
+    position: absolute;
+    right: 1.4rem;
+    top: -0.6rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(6.5rem, 12vw, 10.5rem);
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(184, 146, 74, 0.14);
+    pointer-events: none;
+    user-select: none;
+}
+
+.jc-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    animation: jcReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes jcReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.jc-kicker {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8d6b2d;
+}
+
+.jc-kicker::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: #b8924a;
+}
+
+.jc-heading {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.04;
+    color: #1b1814;
+    max-width: 18ch;
+}
+
+.jc-lead {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: rgba(27, 24, 20, 0.78);
+}
+
+.jc-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.jc-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(27, 24, 20, 0.1);
+    background: rgba(255, 255, 255, 0.76);
+    font-size: 0.86rem;
+    line-height: 1.44;
+    color: #1b1814;
+}
+
+.jc-point-idx {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #8d6b2d;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Live interactive project & DNA links */
+.jc-links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jc-links-label {
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.61rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(27, 24, 20, 0.56);
+}
+
+.jc-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.jc-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 146, 74, 0.42);
+    background: #ffffff;
+    color: #1b1814;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.jc-chip:hover,
+.jc-chip:focus-visible {
+    background: #1b1814;
+    border-color: #1b1814;
+    color: #faf8f3;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.jc-chip.is-project {
+    background: #1b1814;
+    border-color: #b8924a;
+    color: #faf8f3;
+}
+
+.jc-chip.is-project:hover,
+.jc-chip.is-project:focus-visible {
+    background: #8d6b2d;
+    border-color: #8d6b2d;
+}
+
+/* Folio bottom navigation strip */
+.jc-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(27, 24, 20, 0.12);
+}
+
+.jc-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: rgba(27, 24, 20, 0.62);
+}
+
+.jc-nav-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jc-nav-btn {
+    appearance: none;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(27, 24, 20, 0.18);
+    background: #fffdf9;
+    color: #1b1814;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.jc-nav-btn:hover:not(:disabled),
+.jc-nav-btn:focus-visible:not(:disabled) {
+    background: #1b1814;
+    border-color: #1b1814;
+    color: #faf8f3;
+    outline: none;
+}
+
+.jc-nav-btn:disabled {
+    opacity: 0.36;
+    cursor: default;
+}
+
+@media (max-width: 900px) {
+    .journey-chronicle {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .jc-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-left: 0;
+        padding-bottom: 6px;
+        gap: 8px;
+    }
+
+    .jc-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .jc-rail-line,
+    .jc-rail-progress,
+    .jc-step::before {
+        display: none;
+    }
+
+    .jc-step {
+        flex: 0 0 auto;
+        min-width: 190px;
+        border: 1px solid rgba(27, 24, 20, 0.12);
+        background: rgba(255, 253, 249, 0.72);
+    }
+
+    .jc-step.is-active,
+    .jc-step[aria-selected="true"] {
+        transform: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .jc-stage {
+        min-height: 0;
+        padding: 20px 18px;
+    }
+
+    .jc-watermark {
+        font-size: 5rem;
+    }
+
+    .jc-points {
+        grid-template-columns: 1fr;
+    }
+
+    .jc-footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-panel {
+        animation: none;
+    }
+
+    .jc-rail-progress,
+    .jc-step,
+    .jc-chip {
+        transition: none;
+    }
+}

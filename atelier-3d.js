@@ -29,29 +29,11 @@
             targetX = (-y * 9).toFixed(2) * 1;
             targetY = x * 12;
             if (!raf) raf = requestAnimationFrame(tick);
-        });
+        }, { passive: true });
         hero.addEventListener("pointerleave", () => {
             targetX = 0;
             targetY = 0;
             if (!raf) raf = requestAnimationFrame(tick);
-        });
-    }
-
-    /* ---------- 3D project card tilt + gold sheen ---------- */
-    if (!calm) {
-        document.querySelectorAll(".project-card").forEach((card) => {
-            card.addEventListener("pointermove", (e) => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width;
-                const y = (e.clientY - r.top) / r.height;
-                card.style.transform =
-                    `perspective(1100px) rotateX(${((0.5 - y) * 9).toFixed(2)}deg) rotateY(${((x - 0.5) * 11).toFixed(2)}deg) translateY(-6px)`;
-                card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-                card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-            });
-            card.addEventListener("pointerleave", () => {
-                card.style.transform = "";
-            });
         });
     }
 

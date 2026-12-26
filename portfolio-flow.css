@@ -1,0 +1,228 @@
+/* Unified interactive flow system connecting Hero → About 3D → Work Reel → Skills → Journey → Projects → Education → Contact */
+
+/* ---------- Persistent top champagne-gold reading thread ---------- */
+.flow-top-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 1200;
+    pointer-events: none;
+    background: rgba(184, 146, 74, 0.14);
+}
+
+.flow-top-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #8d6b2d 0%, #d8b774 52%, #b8924a 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* ---------- Interactive hero orbiting cards & floating panels ---------- */
+.ah-orbit .pnl[data-interactive="true"] {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.ah-orbit .pnl[data-interactive="true"] .st {
+    pointer-events: auto;
+}
+
+.ah-orbit .pnl[data-interactive="true"]:hover .pn {
+    box-shadow: inset 0 0 0 2px #b8924a, 0 10px 24px -10px rgba(141, 107, 45, 0.55);
+}
+
+.ah-orbit .pn.tile {
+    position: relative;
+}
+
+.ah-orbit .pn.tile .tile-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 7px;
+    background: linear-gradient(to top, rgba(27, 24, 20, 0.88), rgba(27, 24, 20, 0));
+    color: #fffdf9;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ah-float[data-flow-go] {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.ah-float[data-flow-go]:hover {
+    border-color: #b8924a;
+    box-shadow: 0 20px 38px -18px rgba(141, 107, 45, 0.45);
+}
+
+.ah-stack i.mono-badge {
+    display: inline-grid;
+    place-items: center;
+    background: linear-gradient(135deg, #2b241b 0%, #8d6b2d 100%);
+    color: #fffdf9;
+    font-style: normal;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1.5px solid #fffdf9;
+}
+
+/* ---------- Connected action link inside About 3D bottom dock ---------- */
+.stone-house .ab3d-info-link {
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 1px solid rgba(184, 146, 74, 0.55);
+    border-radius: 6px;
+    background: #fffdf9;
+    color: #8d6b2d;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.stone-house .ab3d-info-link:hover {
+    background: #1b1814;
+    border-color: #1b1814;
+    color: #faf8f3;
+}
+
+/* ---------- Upgraded Atlas Rail with chapter tooltips ---------- */
+.atlas-rail a {
+    position: relative;
+}
+
+.atlas-rail a::before {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    padding: 4px 9px;
+    border: 1px solid rgba(184, 146, 74, 0.42);
+    border-radius: 6px;
+    background: rgba(255, 253, 249, 0.96);
+    color: #1b1814;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+    box-shadow: 0 8px 20px -10px rgba(45, 34, 16, 0.35);
+}
+
+.atlas-rail a:hover::before,
+.atlas-rail a:focus-visible::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* ---------- Next-Chapter Bridge between every major section ---------- */
+.chapter-bridge {
+    display: flex;
+    justify-content: center;
+    padding: 20px 24px 0;
+}
+
+.chapter-bridge-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border: 1px solid rgba(184, 146, 74, 0.38);
+    border-radius: 999px;
+    background: rgba(255, 253, 249, 0.92);
+    color: #5d5549;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 12px 26px -18px rgba(92, 68, 28, 0.45);
+    transition: border-color 240ms ease, color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+
+.chapter-bridge-btn b {
+    color: #9d7733;
+}
+
+.chapter-bridge-btn:hover {
+    border-color: #b8924a;
+    color: #1b1814;
+    background: #fffdf9;
+    transform: translateY(-2px);
+}
+
+.chapter-bridge-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(184, 146, 74, 0.14);
+    color: #8d6b2d;
+    transition: transform 240ms ease;
+}
+
+.chapter-bridge-btn:hover .chapter-bridge-arrow {
+    transform: translateY(2px);
+}
+
+/* ---------- Interactive clickable tags in Education ---------- */
+.skill-tag[data-flow-tech],
+.learning-grid span[data-flow-tech] {
+    cursor: pointer;
+    transition: border-color 200ms ease, color 200ms ease, transform 200ms ease, background-color 200ms ease;
+}
+
+.skill-tag[data-flow-tech]:hover,
+.learning-grid span[data-flow-tech]:hover {
+    border-color: #b8924a;
+    color: #1b1814;
+    transform: translateY(-2px);
+    background: #fffdf9;
+}
+
+/* ---------- Subtle golden arrival highlight when jumping from another section ---------- */
+@keyframes flowArrivalRing {
+    0% { box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.55); }
+    100% { box-shadow: 0 0 0 18px rgba(184, 146, 74, 0); }
+}
+
+.flow-highlight-arrival {
+    animation: flowArrivalRing 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+    .atlas-rail a::before { display: none; }
+    .chapter-bridge { padding-top: 14px; }
+    .stone-house .ab3d-info-link { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-highlight-arrival { animation: none; }
+    .chapter-bridge-btn,
+    .ah-float[data-flow-go] { transition: none; }
+}

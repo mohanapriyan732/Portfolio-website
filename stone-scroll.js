@@ -14,48 +14,37 @@
     const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
     const gentle = (t) => t * t * (3 - 2 * t);
 
-    /* Grain tile, drawn once at device resolution, shared by both stages. */
-    const tile = (() => {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const side = Math.round(96 * dpr);
-        const c = document.createElement("canvas");
-        c.width = c.height = side;
-        const g = c.getContext("2d");
-        if (!g) return null;
-        const image = g.createImageData(side, side);
-        const d = image.data;
-        for (let i = 0; i < d.length; i += 4) {
-            const bright = Math.random() < 0.5;
-            const v = bright ? 255 : 0;
-            d[i] = d[i + 1] = d[i + 2] = v;
-            d[i + 3] = Math.round(Math.random() * (bright ? 14 : 20));
+    /* The pinned About story segment (#about-journey-3d) is driven by about-3d.js.
+       Keep the sticky project gallery (.sh-house) intact here. */
+    const has3dSegment = Boolean(segment.id === "about-journey-3d");
+
+    /* Grain tile for non-WebGL overlays only */
+    if (!has3dSegment) {
+        const tile = (() => {
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const side = Math.round(96 * dpr);
+            const c = document.createElement("canvas");
+            c.width = c.height = side;
+            const g = c.getContext("2d");
+            if (!g) return null;
+            const image = g.createImageData(side, side);
+            const d = image.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const bright = Math.random() < 0.5;
+                const v = bright ? 255 : 0;
+                d[i] = d[i + 1] = d[i + 2] = v;
+                d[i + 3] = Math.round(Math.random() * (bright ? 14 : 20));
+            }
+            g.putImageData(image, 0, 0);
+            return { url: c.toDataURL("image/png"), size: side / dpr };
+        })();
+        if (tile) {
+            root.querySelectorAll(".sh-grain").forEach((el) => {
+                el.style.backgroundImage = `url(${tile.url})`;
+                el.style.backgroundSize = `${tile.size}px ${tile.size}px`;
+            });
         }
-        g.putImageData(image, 0, 0);
-        return { url: c.toDataURL("image/png"), size: side / dpr };
-    })();
-    if (tile) {
-        root.querySelectorAll(".sh-grain").forEach((el) => {
-            el.style.backgroundImage = `url(${tile.url})`;
-            el.style.backgroundSize = `${tile.size}px ${tile.size}px`;
-        });
     }
-
-    const backdrops = [...frame.querySelectorAll(".sh-backdrop")];
-    const beats = [...frame.querySelectorAll(".sh-beat")];
-    const indexItems = [...frame.querySelectorAll(".sh-index span")];
-    const exposure = frame.querySelector(".sh-exposure");
-    const handover = frame.querySelector(".sh-handover");
-    const cue = frame.querySelector(".sh-scroll-cue");
-
-    /* When each line is read, in scroll progress. Exits are longer than entries. */
-    const WINDOWS = [
-        { enter: [0.015, 0.075], exit: [0.205, 0.255] },
-        { enter: [0.265, 0.325], exit: [0.455, 0.505] },
-        { enter: [0.515, 0.575], exit: [0.705, 0.755] },
-        { enter: [0.765, 0.825] },
-    ];
-    const CENTERS = [0.135, 0.385, 0.635, 0.885];
-    const STAGGER = 0.012;
 
     /* Cached style writes: most frames nothing changes for a given element. */
     const last = new Map();
@@ -65,55 +54,6 @@
         if (alt[property] === value) return;
         alt[property] = value;
         target.style.setProperty(property, value);
-    };
-
-    const beatRows = beats.map((b) => [...b.querySelectorAll(".sh-zi")]);
-
-    const paintSegment = (p) => {
-        const high = frame.clientHeight || window.innerHeight;
-        const r = segment.getBoundingClientRect();
-        const travel = -r.top;
-        const range = Math.max(1, r.height - high);
-
-        backdrops.forEach((el, i) => {
-            const c = CENTERS[i];
-            const first = i === 0;
-            const lastOne = i === backdrops.length - 1;
-            const fadeIn = first ? 1 : gentle(clamp((p - (c - 0.115)) / 0.09));
-            const fadeOut = lastOne ? 1 : 1 - gentle(clamp((p - (c + 0.115)) / 0.09));
-            const opacity = fadeIn * fadeOut;
-            const scale = 1.02 + 0.07 * clamp((p - (c - 0.2)) / 0.42);
-            write(el, "opacity", opacity.toFixed(3));
-            write(el, "transform", `scale(${scale.toFixed(4)})`);
-        });
-
-        if (exposure) {
-            const dark = 0.84 + 0.1 * Math.sin(p * Math.PI * 3);
-            write(exposure, "opacity", clamp(dark, 0.78, 0.96).toFixed(3));
-        }
-        if (handover) {
-            write(handover, "opacity", gentle(clamp((travel - (range - high * 0.35)) / (high * 0.35))).toFixed(3));
-        }
-        if (cue) write(cue, "opacity", gentle(clamp(1 - p / 0.09)).toFixed(3));
-
-        let active = 0;
-        beats.forEach((el, i) => {
-            const w = WINDOWS[i];
-            const enter = gentle(clamp((p - w.enter[0]) / (w.enter[1] - w.enter[0])));
-            const exit = w.exit ? gentle(clamp((p - w.exit[0]) / (w.exit[1] - w.exit[0]))) : 0;
-            const visible = enter * (1 - exit);
-            if (visible > 0.1) active = i;
-            beatRows[i]?.forEach((row, j) => {
-                const e = gentle(clamp((p - w.enter[0] - j * STAGGER) / (w.enter[1] - w.enter[0])));
-                write(row, "transform", `translate3d(0, ${((1 - e) * 108).toFixed(2)}%, 0)`);
-            });
-            write(el, "opacity", visible.toFixed(3));
-            write(el, "transform", `translate3d(0, ${(-exit * 10).toFixed(2)}px, 0)`);
-            write(el, "filter", exit < 0.02 || visible < 0.002 ? "none" : `blur(${(exit * 1.5).toFixed(2)}px)`);
-        });
-        indexItems.forEach((el, i) => {
-            if (el.dataset.on !== String(i === active)) el.dataset.on = String(i === active);
-        });
     };
 
     /* ---------- sticky project gallery (reuses projectExhibition from script.js) ---------- */
@@ -128,13 +68,29 @@
         house.style.setProperty("--sh-project-count", String(projectExhibition.length));
         if (paneEl) {
             paneEl.innerHTML = projectExhibition
-                .map((p, i) => `<div class="sh-sheet"><img src="${esc(p.image.src)}" alt="${esc(p.image.alt)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async"><span class="sh-sheet-shadow" aria-hidden="true"></span></div>`)
+                .map((p, i) => `<div class="sh-sheet" data-project-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Open ${esc(labelFor(p))} case study"><img src="${esc(p.image.src)}" alt="${esc(p.image.alt)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async"><span class="sh-sheet-shadow" aria-hidden="true"></span></div>`)
                 .join("");
+            paneEl.addEventListener("click", (e) => {
+                const sheet = e.target.closest(".sh-sheet[data-project-id]");
+                if (sheet && window.portfolioFlow) {
+                    window.portfolioFlow.openProject(sheet.dataset.projectId);
+                }
+            });
         }
         if (namesEl) {
             namesEl.innerHTML = projectExhibition
-                .map((p, i) => `<li class="sh-name"${i === 0 ? ' data-on="true"' : ""}><small>${esc(p.number)}</small>${esc(labelFor(p))}</li>`)
+                .map((p, i) => `<li class="sh-name" data-project-jump="${esc(p.id)}" role="button" tabindex="0"${i === 0 ? ' data-on="true"' : ""}><small>${esc(p.number)}</small>${esc(labelFor(p))}</li>`)
                 .join("");
+            const jumpProject = (el) => {
+                if (el && window.portfolioFlow) window.portfolioFlow.focusProject(el.dataset.projectJump);
+            };
+            namesEl.addEventListener("click", (e) => jumpProject(e.target.closest(".sh-name[data-project-jump]")));
+            namesEl.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    const item = e.target.closest(".sh-name[data-project-jump]");
+                    if (item) { e.preventDefault(); jumpProject(item); }
+                }
+            });
         }
         if (descEl) {
             descEl.innerHTML = projectExhibition
@@ -182,7 +138,6 @@
     };
 
     if (calm) {
-        paintSegment(0.12);
         paintHouse();
         return;
     }
@@ -191,10 +146,6 @@
     const paint = () => {
         raf = 0;
         const vh = frame.clientHeight || window.innerHeight;
-        const sr = segment.getBoundingClientRect();
-        if (sr.bottom >= -vh * 0.5 && sr.top <= window.innerHeight + vh * 0.5) {
-            paintSegment(clamp(-sr.top / Math.max(1, sr.height - vh)));
-        }
         const hr = house.getBoundingClientRect();
         if (hr.bottom >= -vh * 0.5 && hr.top <= window.innerHeight + vh * 0.5) {
             paintHouse();

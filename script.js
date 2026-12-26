@@ -186,6 +186,7 @@ let lastPointerDelta = { x: 0, y: 0 };
 let inertiaFrame = 0;
 
 function setSceneRotation(x, y) {
+    if (!techWorld) return;
     rotationX = Math.max(-48, Math.min(48, x));
     rotationY = ((y + 180) % 360 + 360) % 360 - 180;
     techWorld.style.setProperty('--rotation-x', `${rotationX}deg`);
@@ -194,7 +195,7 @@ function setSceneRotation(x, y) {
 
 function selectTechnology(id) {
     const technology = technologyById.get(id);
-    if (!technology) return;
+    if (!technology || !techWorld || !techDirectory || !connectionsSvg || !techRelated) return;
 
     activeTechnology = technology;
     document.getElementById('tech-inspector-title').textContent = technology.label;
@@ -228,10 +229,46 @@ function selectTechnology(id) {
         button.textContent = relatedTechnology.label;
         techRelated.append(button);
     });
+
+    // Connected "Used in projects" live links driven from real projectCaseStudies data
+    const inspector = document.getElementById('tech-inspector');
+    if (inspector && typeof projectCaseStudies === 'object') {
+        inspector.querySelector('.tech-projects')?.remove();
+        const matches = Object.entries(projectCaseStudies).filter(([, p]) =>
+            (p.technologies || []).some((t) => {
+                if (t.id === id) return true;
+                const mapped = window.portfolioFlow?.normalizeTechId?.(t.label);
+                return mapped === id;
+            })
+        );
+        if (matches.length) {
+            const box = document.createElement('div');
+            box.className = 'tech-projects';
+            const lbl = document.createElement('p');
+            lbl.className = 'tech-projects-label';
+            lbl.textContent = 'Used in projects';
+            const list = document.createElement('div');
+            list.className = 'tech-projects-list';
+            matches.forEach(([projId, proj]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tech-project-chip';
+                btn.textContent = `${projId === 'nancy' ? 'Nancy AI' : proj.title} ↗`;
+                btn.addEventListener('click', () => {
+                    if (window.portfolioFlow) window.portfolioFlow.focusProject(projId);
+                    else if (typeof window.openProjectCaseStudy === 'function') window.openProjectCaseStudy(projId);
+                });
+                list.append(btn);
+            });
+            box.append(lbl, list);
+            inspector.append(box);
+        }
+    }
 }
+window.selectPortfolioTech = selectTechnology;
 
 function layoutTechnologyScene() {
-    if (!techSceneInitialized) return;
+    if (!techSceneInitialized || !orbitStage || !connectionsSvg) return;
     const width = orbitStage.clientWidth;
     const height = orbitStage.clientHeight;
     if (!width || !height) return;
@@ -327,114 +364,120 @@ function initializeTechnologyScene() {
     if (activeTechnology) selectTechnology(activeTechnology.id);
 }
 
-if ('IntersectionObserver' in window) {
-    const techSceneObserver = new IntersectionObserver((entries, observer) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-            initializeTechnologyScene();
-            observer.disconnect();
-        }
-    }, { rootMargin: '120px 0px', threshold: 0 });
-    techSceneObserver.observe(technologySection);
-} else {
-    initializeTechnologyScene();
-}
+const hasLegacyTechUniverse = Boolean(
+    technologySection && orbitStage && techWorld && techNodesContainer && connectionsSvg && techDirectory && techRelated
+);
 
-techDirectory.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-tech]');
-    if (button) selectTechnology(button.dataset.tech);
-});
-
-techRelated.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-tech]');
-    if (button) selectTechnology(button.dataset.tech);
-});
-
-techNodesContainer.addEventListener('click', (event) => {
-    const node = event.target.closest('.tech-node');
-    if (node) selectTechnology(node.dataset.tech);
-});
-
-document.getElementById('tech-reset').addEventListener('click', () => {
-    setSceneRotation(-9, 13);
-});
-
-orbitStage.addEventListener('keydown', (event) => {
-    const keyRotations = {
-        ArrowLeft: [0, -8],
-        ArrowRight: [0, 8],
-        ArrowUp: [-8, 0],
-        ArrowDown: [8, 0]
-    };
-    const rotation = keyRotations[event.key];
-    if (!rotation) return;
-    event.preventDefault();
-    setSceneRotation(rotationX + rotation[0], rotationY + rotation[1]);
-});
-
-orbitStage.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    cancelAnimationFrame(inertiaFrame);
-    dragState = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        previousX: event.clientX,
-        previousY: event.clientY,
-        rotationX,
-        rotationY,
-        moved: false
-    };
-    lastPointerDelta = { x: 0, y: 0 };
-    orbitStage.classList.add('is-dragging');
-});
-
-window.addEventListener('pointermove', (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
-    const deltaX = event.clientX - dragState.x;
-    const deltaY = event.clientY - dragState.y;
-    if (Math.abs(deltaX) + Math.abs(deltaY) > 4) dragState.moved = true;
-    lastPointerDelta = { x: event.clientX - dragState.previousX, y: event.clientY - dragState.previousY };
-    dragState.previousX = event.clientX;
-    dragState.previousY = event.clientY;
-    setSceneRotation(dragState.rotationX - deltaY * 0.34, dragState.rotationY + deltaX * 0.34);
-});
-
-window.addEventListener('pointerup', (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
-    const didMove = dragState.moved;
-    dragState = null;
-    orbitStage.classList.remove('is-dragging');
-    if (didMove) {
-        suppressSceneClick = true;
-        window.setTimeout(() => { suppressSceneClick = false; }, 0);
+if (hasLegacyTechUniverse) {
+    if ('IntersectionObserver' in window) {
+        const techSceneObserver = new IntersectionObserver((entries, observer) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                initializeTechnologyScene();
+                observer.disconnect();
+            }
+        }, { rootMargin: '120px 0px', threshold: 0 });
+        techSceneObserver.observe(technologySection);
+    } else {
+        initializeTechnologyScene();
     }
-    if (!didMove || prefersReducedMotion) return;
 
-    let momentumX = lastPointerDelta.x * 0.16;
-    let momentumY = lastPointerDelta.y * 0.16;
-    const coast = () => {
-        momentumX *= 0.91;
-        momentumY *= 0.91;
-        if (Math.abs(momentumX) + Math.abs(momentumY) < 0.12) return;
-        setSceneRotation(rotationX - momentumY, rotationY + momentumX);
-        inertiaFrame = requestAnimationFrame(coast);
-    };
-    inertiaFrame = requestAnimationFrame(coast);
-});
+    techDirectory.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-tech]');
+        if (button) selectTechnology(button.dataset.tech);
+    });
 
-window.addEventListener('pointercancel', (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
-    dragState = null;
-    orbitStage.classList.remove('is-dragging');
-});
+    techRelated.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-tech]');
+        if (button) selectTechnology(button.dataset.tech);
+    });
 
-orbitStage.addEventListener('click', (event) => {
-    if (suppressSceneClick) {
+    techNodesContainer.addEventListener('click', (event) => {
+        const node = event.target.closest('.tech-node');
+        if (node) selectTechnology(node.dataset.tech);
+    });
+
+    document.getElementById('tech-reset')?.addEventListener('click', () => {
+        setSceneRotation(-9, 13);
+    });
+
+    orbitStage.addEventListener('keydown', (event) => {
+        const keyRotations = {
+            ArrowLeft: [0, -8],
+            ArrowRight: [0, 8],
+            ArrowUp: [-8, 0],
+            ArrowDown: [8, 0]
+        };
+        const rotation = keyRotations[event.key];
+        if (!rotation) return;
         event.preventDefault();
-        event.stopPropagation();
-        suppressSceneClick = false;
-    }
-});
+        setSceneRotation(rotationX + rotation[0], rotationY + rotation[1]);
+    });
+
+    orbitStage.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        cancelAnimationFrame(inertiaFrame);
+        dragState = {
+            pointerId: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            previousX: event.clientX,
+            previousY: event.clientY,
+            rotationX,
+            rotationY,
+            moved: false
+        };
+        lastPointerDelta = { x: 0, y: 0 };
+        orbitStage.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (event) => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        const deltaX = event.clientX - dragState.x;
+        const deltaY = event.clientY - dragState.y;
+        if (Math.abs(deltaX) + Math.abs(deltaY) > 4) dragState.moved = true;
+        lastPointerDelta = { x: event.clientX - dragState.previousX, y: event.clientY - dragState.previousY };
+        dragState.previousX = event.clientX;
+        dragState.previousY = event.clientY;
+        setSceneRotation(dragState.rotationX - deltaY * 0.34, dragState.rotationY + deltaX * 0.34);
+    });
+
+    window.addEventListener('pointerup', (event) => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        const didMove = dragState.moved;
+        dragState = null;
+        orbitStage.classList.remove('is-dragging');
+        if (didMove) {
+            suppressSceneClick = true;
+            window.setTimeout(() => { suppressSceneClick = false; }, 0);
+        }
+        if (!didMove || prefersReducedMotion) return;
+
+        let momentumX = lastPointerDelta.x * 0.16;
+        let momentumY = lastPointerDelta.y * 0.16;
+        const coast = () => {
+            momentumX *= 0.91;
+            momentumY *= 0.91;
+            if (Math.abs(momentumX) + Math.abs(momentumY) < 0.12) return;
+            setSceneRotation(rotationX - momentumY, rotationY + momentumX);
+            inertiaFrame = requestAnimationFrame(coast);
+        };
+        inertiaFrame = requestAnimationFrame(coast);
+    });
+
+    window.addEventListener('pointercancel', (event) => {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        dragState = null;
+        orbitStage.classList.remove('is-dragging');
+    });
+
+    orbitStage.addEventListener('click', (event) => {
+        if (suppressSceneClick) {
+            event.preventDefault();
+            event.stopPropagation();
+            suppressSceneClick = false;
+        }
+    });
+}
 
 const journeyItems = [...document.querySelectorAll('.journey-item')];
 journeyItems.forEach((item) => {
@@ -552,10 +595,10 @@ const projectCaseStudies = {
             'Understanding Receipt showing demonstrated knowledge and areas needing improvement'
         ],
         technologies: [
-            { label: 'React' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
-            { label: 'Python' }, { label: 'FastAPI' }, { label: 'Monaco Editor' },
-            { label: 'Google Gemini' }, { label: 'Groq' }, { label: 'OpenRouter' },
-            { label: 'NumPy' }, { label: 'PyMuPDF' }, { label: 'SQLite / PostgreSQL' }
+            { label: 'React', id: 'react' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
+            { label: 'Python', id: 'python' }, { label: 'FastAPI' }, { label: 'Monaco Editor' },
+            { label: 'Google Gemini', id: 'gemini' }, { label: 'Groq' }, { label: 'OpenRouter' },
+            { label: 'NumPy' }, { label: 'PyMuPDF' }, { label: 'SQLite / PostgreSQL', id: 'sql' }
         ],
         images: [{ src: 'Screenshot 2026-12-26 140711.png', alt: 'Noevanta learning platform interface' }],
         live: 'https://noevanta-frontend-2.vercel.app/',
@@ -582,9 +625,9 @@ const projectCaseStudies = {
             'Calendar and Notes: unified agenda and categorized, searchable personal notes'
         ],
         technologies: [
-            { label: 'React 19' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
-            { label: 'Node.js' }, { label: 'Express 5' }, { label: 'Prisma' },
-            { label: 'SQLite' }, { label: 'PostgreSQL' }, { label: 'Zod' }, { label: 'Recharts' }
+            { label: 'React 19', id: 'react' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
+            { label: 'Node.js', id: 'nodejs' }, { label: 'Express 5', id: 'express' }, { label: 'Prisma' },
+            { label: 'SQLite', id: 'sql' }, { label: 'PostgreSQL', id: 'sql' }, { label: 'Zod' }, { label: 'Recharts' }
         ],
         images: [{ src: 'Screenshot 2026-12-26 141120.png', alt: 'LifeOS personal workspace dashboard' }],
         live: 'https://lifeos-1-5yua.onrender.com/',
@@ -610,10 +653,10 @@ const projectCaseStudies = {
             'Detailed Archives: artwork, descriptions, developer and publisher information, screenshots and trailers where available, and personal progress records'
         ],
         technologies: [
-            { label: 'React 19' }, { label: 'TypeScript' }, { label: 'Vite' },
+            { label: 'React 19', id: 'react' }, { label: 'TypeScript' }, { label: 'Vite' },
             { label: 'React Router' }, { label: 'TanStack Query' }, { label: 'Tailwind CSS' },
             { label: 'Three.js' }, { label: 'React Three Fiber' }, { label: 'Drei' },
-            { label: 'Fastify' }, { label: 'PostgreSQL / PGlite' }, { label: 'Drizzle ORM' },
+            { label: 'Fastify' }, { label: 'PostgreSQL / PGlite', id: 'sql' }, { label: 'Drizzle ORM' },
             { label: 'Steam Store API' }, { label: 'RSS news aggregation' }
         ],
         images: [{ src: 'Screenshot 2026-12-26 140803.png', alt: 'PLAYVERSE entertainment command centre interface' }],
@@ -785,8 +828,12 @@ projectDialog.addEventListener('close', () => {
     if (pendingTechnologyId) {
         const technologyId = pendingTechnologyId;
         pendingTechnologyId = null;
-        document.getElementById('tech-universe').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        selectTechnology(technologyId);
+        if (window.portfolioFlow?.focusTech) {
+            window.portfolioFlow.focusTech(technologyId);
+        } else {
+            document.getElementById('skills')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            window.selectPortfolioTech?.(technologyId);
+        }
     }
 });
 
