@@ -483,7 +483,8 @@ const projectCaseStudies = {
         ],
         images: [{ src: 'Screenshot 2026-06-30 144051.png', alt: 'AI PDF Learner application screenshot' }],
         live: 'https://pdf-ai-learner.onrender.com',
-        github: 'https://github.com/mohanapriyan732/PDF_AI_Learner.git'
+        github: 'https://github.com/mohanapriyan732/PDF_AI_Learner.git',
+        contribution: 'Designed, built and deployed independently as a personal project.'
     },
     nancy: {
         title: 'AI Language Conversation Coach — Nancy AI',
@@ -503,7 +504,8 @@ const projectCaseStudies = {
         ],
         images: [{ src: 'Screenshot 2026-06-30 144135.png', alt: 'AI Language Conversation Coach application screenshot' }],
         live: 'https://ai-language-conversation-coach-3.onrender.com',
-        github: 'https://github.com/mohanapriyan732/AI-Language-Conversation-Coach.git'
+        github: 'https://github.com/mohanapriyan732/AI-Language-Conversation-Coach.git',
+        contribution: 'Designed, built and deployed independently as a personal project.'
     },
     fraudshield: {
         title: 'FraudShield AI',
@@ -523,9 +525,122 @@ const projectCaseStudies = {
         ],
         images: [{ src: 'fraudshield.png', alt: 'FraudShield AI application screenshot' }],
         live: 'https://fraudshield-ai-omega.vercel.app/',
-        github: 'https://github.com/mohanapriyan732/Fraudshield-AI.git'
+        github: 'https://github.com/mohanapriyan732/Fraudshield-AI.git',
+        contribution: 'Designed, built and deployed independently as a personal project.'
+    },
+    noevanta: {
+        title: 'Noevanta',
+        category: 'AI-Powered Learning Platform',
+        cardTitle: 'Beyond information.',
+        short: 'An AI-powered learning platform that turns study materials into evidence-backed understanding through Socratic learning, programming viva and adaptive revision.',
+        overview: 'Noevanta is an AI-powered learning platform designed to transform traditional study materials into interactive, evidence-backed learning experiences. Instead of simply giving students answers, it helps them understand concepts through Socratic questioning, reasoning-based evaluation and targeted practice.',
+        problem: 'Traditional study workflows often surface answers without checking whether the learner actually understands the underlying concept or whether the answer is grounded in their own material.',
+        solution: 'Noevanta builds topic maps from uploaded PDFs or pasted text, asks Socratic questions, verifies source evidence behind its material-grounded claims, evaluates answers on reasoning, and repairs misconceptions with targeted practice and spaced revision.',
+        workflow: 'A learner uploads study material or pastes text, reviews the extracted topic map, practises source-grounded Socratic questions, and tracks demonstrated understanding through an Understanding Receipt. Programming Viva adds line-specific code questions and Execution Replay.',
+        differentiator: 'Noevanta verifies the source evidence behind its material-grounded claims. It does not simply generate arbitrary answers and pretend they came from uploaded documents.',
+        features: [
+            'Upload PDF study materials or paste text',
+            'Extract and organize topics from learning materials',
+            'Generate questions based on the learner’s own study material',
+            'Source-grounded answers with verified citations',
+            'Evaluate answers on reasoning and understanding',
+            'Identify weak concepts and misconceptions with targeted repair',
+            'Spaced repetition and revision',
+            'Programming Viva with line-specific code questions',
+            'Execution Replay for understanding program execution',
+            'Spoken answers with English and Tamil language support',
+            'Understanding Receipt showing demonstrated knowledge and areas needing improvement'
+        ],
+        technologies: [
+            { label: 'React' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
+            { label: 'Python' }, { label: 'FastAPI' }, { label: 'Monaco Editor' },
+            { label: 'Google Gemini' }, { label: 'Groq' }, { label: 'OpenRouter' },
+            { label: 'NumPy' }, { label: 'PyMuPDF' }, { label: 'SQLite / PostgreSQL' }
+        ],
+        images: [{ src: 'Screenshot 2026-12-26 140711.png', alt: 'Noevanta learning platform interface' }],
+        live: 'https://noevanta-frontend-2.vercel.app/',
+        github: 'https://github.com/mohanapriyan732/Noevanta',
+        contribution: 'Designed, built and deployed independently — frontend, backend and AI learning workflows.'
+    },
+    lifeos: {
+        title: 'LifeOS',
+        category: 'Personal Productivity & Management Platform',
+        cardTitle: 'Your life. One command centre.',
+        short: 'A personal productivity workspace combining tasks, habits, studies, goals, projects, finance and planning in one place.',
+        overview: 'LifeOS is a modern personal command centre designed to bring everyday productivity into one organized workspace. It combines personal planning, study management, task tracking, goal management and financial awareness in a unified application.',
+        problem: 'Personal planning, study tracking, habits and finances are usually scattered across separate tools, making it difficult to see everyday life in one place.',
+        solution: 'LifeOS brings eight connected modules together in a single workspace, with a personalized dashboard that summarizes daily tasks, deadlines, habits, study sessions, project and goal progress, and a finance snapshot.',
+        workflow: 'Tasks, projects, goals, study sessions, habits and transactions are recorded in their own modules and surfaced together on the dashboard for daily and weekly review.',
+        features: [
+            'Dashboard: personalized overview, daily tasks, deadlines, habit and study summaries, project and goal progress, finance snapshot',
+            'Tasks: create, edit and complete tasks with priority, category, due dates and project associations',
+            'Projects: organize projects, progress, milestones, deadlines and linked tasks',
+            'Goals: target dates, progress and milestone tracking',
+            'Study: subjects, topics, study sessions and weekly statistics',
+            'Finance: income and expense tracking, monthly summaries, spending categories and savings goals',
+            'Habits: daily check-ins, weekly targets, current and best streaks',
+            'Calendar and Notes: unified agenda and categorized, searchable personal notes'
+        ],
+        technologies: [
+            { label: 'React 19' }, { label: 'Vite' }, { label: 'Tailwind CSS' },
+            { label: 'Node.js' }, { label: 'Express 5' }, { label: 'Prisma' },
+            { label: 'SQLite' }, { label: 'PostgreSQL' }, { label: 'Zod' }, { label: 'Recharts' }
+        ],
+        images: [{ src: 'Screenshot 2026-12-26 141120.png', alt: 'LifeOS personal workspace dashboard' }],
+        live: 'https://lifeos-1-5yua.onrender.com/',
+        github: 'https://github.com/mohanapriyan732/LifeOS',
+        contribution: 'Designed, built and deployed independently as a full-stack personal productivity application.'
+    },
+    playverse: {
+        title: 'PLAYVERSE',
+        category: 'Personal Entertainment & Gaming Command Centre',
+        cardTitle: 'Your games. Your universe.',
+        short: 'A personal entertainment command centre combining gaming, anime and manga collections with immersive interactive 3D galaxies.',
+        overview: 'PLAYVERSE is a personal entertainment dashboard that brings gaming, anime and manga collections into one interactive digital universe. It goes beyond ordinary collection tracking by presenting entertainment libraries through immersive 3D galaxy experiences.',
+        problem: 'Games, anime and manga collections, personal ratings, progress and related news typically live in disconnected places.',
+        solution: 'PLAYVERSE unifies collection management with interactive 3D visualizations: games and anime become planets arranged in genre-based orbital systems, with status shown through distinct orbit systems and detailed archive panels.',
+        workflow: 'Entries are added and managed in the game, anime and manga collections, then explored through the 3D game and anime universes, while the news feed surfaces updates related to the library with source attribution.',
+        features: [
+            'Home Dashboard: combined games and anime overview, collection statistics, recent activity and personalized entertainment information',
+            'Game Collection: manage games, completion status, ratings, notes, metadata and artwork',
+            'Anime and Manga Collection: separate tracking, watch and reading progress, ratings, notes and statistics',
+            'Interactive 3D Universe: games as planets, genre-based orbital systems, interactive camera and selection, status-based orbits and detail panels',
+            'Anime Universe: separate interactive anime galaxy with genre-based solar systems and status-based orbital visualization',
+            'Gaming News: aggregated updates related to the library, search, filtering, source attribution and original article links',
+            'Detailed Archives: artwork, descriptions, developer and publisher information, screenshots and trailers where available, and personal progress records'
+        ],
+        technologies: [
+            { label: 'React 19' }, { label: 'TypeScript' }, { label: 'Vite' },
+            { label: 'React Router' }, { label: 'TanStack Query' }, { label: 'Tailwind CSS' },
+            { label: 'Three.js' }, { label: 'React Three Fiber' }, { label: 'Drei' },
+            { label: 'Fastify' }, { label: 'PostgreSQL / PGlite' }, { label: 'Drizzle ORM' },
+            { label: 'Steam Store API' }, { label: 'RSS news aggregation' }
+        ],
+        images: [{ src: 'Screenshot 2026-12-26 140803.png', alt: 'PLAYVERSE entertainment command centre interface' }],
+        live: 'https://playverse-eosin.vercel.app/',
+        github: 'https://github.com/mohanapriyan732/Playverse',
+        contribution: 'Designed, built and deployed independently — 3D universes, collections, backend and news aggregation.'
     }
 };
+
+/* Ordered showcase data for the six-project 3D exhibition. */
+const projectOrder = ['pdf', 'nancy', 'fraudshield', 'noevanta', 'lifeos', 'playverse'];
+const projectExhibition = projectOrder.map((id, index) => {
+    const p = projectCaseStudies[id];
+    return {
+        id,
+        number: String(index + 1).padStart(2, '0'),
+        category: p.category,
+        title: p.cardTitle || p.title,
+        fullTitle: p.title,
+        short: p.short || p.overview.split('. ')[0] + '.',
+        image: p.images[0],
+        technologies: p.technologies.slice(0, 5).map((t) => t.label),
+        extraTech: Math.max(0, p.technologies.length - 5),
+        live: p.live,
+        github: p.github
+    };
+});
 
 const projectDialog = document.getElementById('project-dialog');
 const projectDialogBody = document.querySelector('.project-dialog-body');
@@ -578,7 +693,9 @@ function openProjectCaseStudy(id) {
         { title: 'The solution', body: project.solution },
         { title: 'How it works', body: project.workflow },
         { title: 'Key features', items: project.features },
-        ...(project.limitations ? [{ title: 'Scope and limitations', body: project.limitations }] : [])
+        ...(project.limitations ? [{ title: 'Scope and limitations', body: project.limitations }] : []),
+        ...(project.differentiator ? [{ title: 'Important differentiator', body: project.differentiator }] : []),
+        ...(project.contribution ? [{ title: 'My contribution', body: project.contribution }] : [])
     ].forEach((sectionData) => {
         const section = document.createElement('section');
         const heading = document.createElement('h3');

@@ -1,0 +1,467 @@
+/* Six-project immersive 3D exhibition · luxury editorial identity preserved */
+
+/* ---------- sticky scroll runway ---------- */
+.section.projects {
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: none !important;
+    will-change: auto;
+}
+
+.exhibition-scroll {
+    position: relative;
+    height: calc(100svh + (var(--exhibit-count, 6) - 1) * 72svh);
+}
+
+.exhibition-sticky {
+    position: sticky;
+    top: var(--header-height);
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 0 16px;
+    overflow-x: clip;
+}
+
+.section.projects .projects-heading {
+    margin-bottom: 0;
+}
+
+.projects .projects-heading h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+
+.projects .projects-heading .section-kicker {
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.16em;
+}
+
+/* ---------- 3D stage ---------- */
+.exhibition {
+    position: relative;
+    margin-top: clamp(14px, 2svh, 28px);
+    perspective: 1800px;
+    perspective-origin: 50% 44%;
+    outline: none;
+    touch-action: pan-y;
+}
+
+.exhibition-stage {
+    position: relative;
+    height: clamp(430px, 56svh, 540px);
+    transform-style: preserve-3d;
+}
+
+.exhibit-card {
+    --card-w: min(620px, 84vw);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--card-w);
+    margin-left: calc(var(--card-w) / -2);
+    transform-style: preserve-3d;
+    transform:
+        translate3d(var(--ex-x, 0%), calc(-50% + var(--ex-y, 0px)), var(--ex-z, 0px))
+        rotateY(var(--ex-ry, 0deg))
+        scale(var(--ex-s, 1));
+    opacity: var(--ex-o, 1);
+    filter: saturate(var(--ex-sat, 1));
+    will-change: transform, opacity;
+    cursor: pointer;
+}
+
+.exhibit-card-inner {
+    position: relative;
+    border: 1px solid var(--divider);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow:
+        0 34px 80px -46px rgba(23, 24, 22, 0.36),
+        0 0 0 1px rgba(182, 154, 99, 0.08),
+        inset 0 1px 0 #ffffff;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    transition: transform 220ms ease, box-shadow 380ms ease, border-color 380ms ease;
+}
+
+.exhibit-card-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(231, 211, 168, 0.24), transparent 55%);
+    opacity: 0;
+    transition: opacity 280ms ease;
+}
+
+.exhibit-card[data-offset="0"] .exhibit-card-inner:hover::after {
+    opacity: 1;
+}
+
+.exhibit-card[data-offset="0"] .exhibit-card-inner {
+    border-color: rgba(182, 154, 99, 0.55);
+    box-shadow:
+        0 44px 100px -52px rgba(23, 24, 22, 0.42),
+        0 0 0 6px rgba(182, 154, 99, 0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+.exhibit-card-inner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent) 22%, #E4D6B8 50%, var(--accent) 78%, transparent);
+    opacity: 0.35;
+    z-index: 3;
+    transition: opacity 420ms ease;
+}
+
+.exhibit-card[data-offset="0"] .exhibit-card-inner::before {
+    opacity: 1;
+}
+
+/* ---------- image ---------- */
+.exhibit-media {
+    position: relative;
+    height: clamp(175px, 28svh, 290px);
+    overflow: hidden;
+    border-radius: 17px 17px 0 0;
+    background: linear-gradient(145deg, #F5F2EA, #EDE8DC);
+    border-bottom: 1px solid var(--divider);
+    clip-path: inset(0 0 0 0);
+}
+
+.exhibit-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.015);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exhibit-card[data-offset="0"]:hover .exhibit-media img {
+    transform: scale(1.055);
+}
+
+.exhibit-media::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(182, 154, 99, 0.14);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* ---------- card content ---------- */
+.exhibit-body {
+    padding: 24px 30px 26px;
+}
+
+.exhibit-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+}
+
+.exhibit-meta .exhibit-count {
+    color: var(--muted);
+}
+
+.exhibit-body h3 {
+    margin: 10px 0 2px;
+    color: var(--text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.exhibit-full-title {
+    margin: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.exhibit-desc {
+    margin: 12px 0 0;
+    max-width: 56ch;
+    color: #5f5b53;
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.exhibit-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.exhibit-tech span {
+    border: 1px solid var(--divider);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    background: rgba(245, 242, 234, 0.6);
+}
+
+.exhibit-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--divider);
+}
+
+.exhibit-links .text-link {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 0;
+    color: var(--accent-deep);
+}
+
+.exhibit-links .text-link:hover {
+    color: var(--text);
+}
+
+/* Side cards stay quiet: title + index only. */
+.exhibit-card:not([data-offset="0"]) .exhibit-desc,
+.exhibit-card:not([data-offset="0"]) .exhibit-tech,
+.exhibit-card:not([data-offset="0"]) .exhibit-links,
+.exhibit-card:not([data-offset="0"]) .exhibit-full-title {
+    display: none;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-body {
+    padding: 16px 22px 18px;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-meta {
+    justify-content: center;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-category {
+    display: none;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-body h3 {
+    text-align: center;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-body h3 {
+    font-size: 1.55rem;
+    margin-top: 6px;
+}
+
+.exhibit-card:not([data-offset="0"]) .exhibit-media {
+    height: clamp(160px, 24svh, 240px);
+}
+
+/* ---------- controls ---------- */
+.exhibition-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 900px;
+    margin: 8px auto 0;
+    padding: 16px 4px 0;
+    border-top: 1px solid var(--divider);
+}
+
+.exhibition-counter {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.exhibition-indicators {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exhibit-indicator {
+    position: relative;
+    min-width: 36px;
+    height: 34px;
+    border: 0;
+    border-bottom: 1px solid var(--divider);
+    background: transparent;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 300ms ease, border-color 300ms ease;
+}
+
+.exhibit-indicator:hover {
+    color: var(--text);
+}
+
+.exhibit-indicator[aria-selected="true"] {
+    color: var(--accent-deep);
+    border-bottom-color: var(--accent);
+}
+
+.exhibit-indicator[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.exhibition-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.exhibit-arrow {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent-deep);
+    cursor: pointer;
+    transition: background 280ms ease, color 280ms ease, transform 280ms var(--ease-out);
+}
+
+.exhibit-arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+.exhibit-arrow:hover {
+    background: var(--accent);
+    color: #fffdf9;
+    transform: translateY(-2px);
+}
+
+.exhibition-hint {
+    margin: 14px 0 0;
+    text-align: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.78;
+}
+
+.exhibit-card.is-dragging {
+    transition: none;
+}
+
+/* ---------- static fallback (reduced motion / no 3D) ---------- */
+.exhibition-scroll.is-fallback {
+    height: auto;
+}
+
+.exhibition-scroll.is-fallback .exhibition-sticky {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    padding: 48px 0 24px;
+}
+
+.exhibition-fallback {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 28px;
+    padding-bottom: 48px;
+}
+
+.exhibition-fallback[hidden] {
+    display: none;
+}
+
+.exhibition-fallback .exhibit-card,
+.exhibition-fallback .exhibit-card[data-offset] {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin: 0;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+}
+
+.exhibition-fallback .exhibit-media { height: 260px; }
+.exhibition-fallback .exhibit-body { padding: 20px 22px 22px; }
+.exhibition-fallback .exhibit-desc,
+.exhibition-fallback .exhibit-tech,
+.exhibition-fallback .exhibit-links,
+.exhibition-fallback .exhibit-full-title { display: block; }
+.exhibition-fallback .exhibit-tech { display: flex; }
+.exhibition-fallback .exhibit-links { display: flex; }
+.exhibition-fallback .exhibit-body h3 { font-size: 1.7rem; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 900px) {
+    .exhibition-scroll {
+        height: calc(100svh + (var(--exhibit-count, 6) - 1) * 58svh);
+    }
+    .exhibition-sticky {
+        padding: 16px 0 20px;
+    }
+    .exhibition-stage { height: clamp(430px, 56svh, 520px); }
+    .exhibit-card { --card-w: min(560px, calc(100vw - 36px)); }
+    .exhibit-media { height: clamp(175px, 26svh, 250px); }
+    .exhibit-body { padding: 18px 20px 20px; }
+}
+
+@media (max-width: 720px) {
+    .exhibition-stage { height: clamp(410px, 54svh, 490px); }
+    .exhibit-card { --card-w: calc(100vw - 36px); }
+    .exhibit-media { height: clamp(160px, 24svh, 220px); }
+    .exhibit-body h3 { font-size: 1.7rem; }
+    .exhibit-desc { font-size: 0.8rem; }
+    .exhibit-tech span:nth-child(n + 4) { display: none; }
+    .exhibition-controls { flex-wrap: wrap; gap: 12px; }
+    .exhibition-indicators { order: 3; width: 100%; justify-content: space-between; }
+    .exhibit-indicator { min-width: 0; flex: 1; }
+    .exhibition-hint { font-size: 0.6rem; }
+    .exhibition-fallback { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exhibit-card,
+    .exhibit-card-inner,
+    .exhibit-media img,
+    .exhibit-arrow { transition: none !important; }
+}
