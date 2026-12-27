@@ -17,7 +17,7 @@
     position: sticky;
     top: calc(var(--header-height, 72px) + var(--bar-h, 60px));
     height: calc(100svh - var(--header-height, 72px) - var(--bar-h, 60px) - 24px);
-    min-height: 520px;
+    min-height: 420px;
     overflow: hidden;
     width: 100%;
     background: linear-gradient(180deg, #fdfbf6 0%, #faf8f3 55%, #f6f1e7 100%);

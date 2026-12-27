@@ -46,12 +46,12 @@
 
     /* ---------- scroll-driven 3D section transitions ---------- */
     const doors = [...document.querySelectorAll(".atlas-door")];
-    /* Exclude the tall pinned Projects orbit (and its Education handover) from
-       the 3D hinge: perspective foreshortening on a 2000px+ section leaves a
-       large phantom void before the next section. */
+    /* Exclude the pinned Projects orbit and Digital Archive from the 3D hinge:
+       sticky children need an untransformed ancestor, and perspective
+       foreshortening on a tall section leaves a phantom void before the next. */
     const steps = [...document.querySelectorAll(".section.atlas-step")]
-        .filter((section) => section.id !== "projects" && section.id !== "education");
-    ["projects", "education"].forEach((id) => {
+        .filter((section) => !["projects", "education", "skills"].includes(section.id));
+    ["projects", "education", "skills"].forEach((id) => {
         const el = document.getElementById(id);
         el?.style.removeProperty("--step-rx");
         el?.style.removeProperty("--step-z");

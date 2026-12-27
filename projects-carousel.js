@@ -424,7 +424,7 @@
         const barH = indexBar ? indexBar.offsetHeight : 60;
         root.style.setProperty('--bar-h', `${barH}px`);
         const stageH = window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72) - barH - 24;
-        track.style.height = `${Math.max(stageH, 520) * (1 + steps() * SCROLL_PER_DISH)}px`;
+        track.style.height = `${Math.max(stageH, 420) * (1 + steps() * SCROLL_PER_DISH)}px`;
         const w = root.clientWidth;
         const h = root.clientHeight;
         canvas.style.setProperty('--dsh-s', String(Math.min(w / 960, h / 520, 1.35)));

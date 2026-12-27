@@ -107,15 +107,8 @@
         },
 
         focusTech(techId) {
-            const target = techId
-                ? document.querySelector(`#skills [data-skill-id="${CSS.escape(techId)}"]`)
-                : null;
-            const destination = target || document.getElementById('skills');
-            if (!destination) return;
-            smoothScrollTo(destination, target ? Math.round(window.innerHeight * 0.36) : 72);
-            if (target) {
-                window.setTimeout(() => pulseElement(target), calm ? 0 : 420);
-            }
+            if (techId && window.digitalArchive?.focusTech?.(techId)) return;
+            smoothScrollTo(document.getElementById('skills'), 72);
         },
 
         focusProject(projectId) {
@@ -230,14 +223,6 @@
     const clearFilterBtn = document.getElementById('projects-filter-clear');
 
     if (caseEntries.length && indexBar) {
-        const projectLabels = {
-            pdf: 'AI PDF Learner',
-            nancy: 'Nancy AI',
-            fraudshield: 'FraudShield AI',
-            noevanta: 'Noevanta',
-            lifeos: 'LifeOS',
-            playverse: 'PLAYVERSE'
-        };
         const filterGroups = {
             all: caseEntries.map((entry) => entry.dataset.projectId),
             ai: ['pdf', 'nancy', 'noevanta'],
@@ -248,91 +233,6 @@
             ai: 'AI & GenAI',
             product: 'Software & Platforms'
         };
-
-        /* Map each normalized tech id to the projects that actually tag it. */
-        const techToProjects = new Map();
-        const addTechLink = (techId, projectId) => {
-            if (!techToProjects.has(techId)) techToProjects.set(techId, new Set());
-            techToProjects.get(techId).add(projectId);
-        };
-        if (window.projectsCarousel?.techMap) {
-            window.projectsCarousel.techMap.forEach((set, techId) => {
-                set.forEach((projectId) => addTechLink(techId, projectId));
-            });
-        } else {
-            caseEntries.forEach((entry) => {
-                const projectId = entry.dataset.projectId;
-                entry.querySelectorAll('.proj-tech-item[data-flow-tech]').forEach((el) => {
-                    addTechLink(el.dataset.flowTech, projectId);
-                });
-            });
-        }
-        /* Every build is version-controlled on GitHub. */
-        ['git', 'github'].forEach((techId) => {
-            caseEntries.forEach((entry) => addTechLink(techId, entry.dataset.projectId));
-        });
-        /* Deployment evidence comes from the live URLs in projectCaseStudies. */
-        const deploymentHosts = {
-            vercel: 'vercel.app',
-            render: 'onrender.com',
-            'github-repo': 'github.com'
-        };
-        if (typeof projectCaseStudies !== 'undefined') {
-            Object.entries(deploymentHosts).forEach(([techId, host]) => {
-                caseEntries.forEach((entry) => {
-                    const study = projectCaseStudies[entry.dataset.projectId];
-                    if (!study) return;
-                    const live = String(study.live || '');
-                    const github = String(study.github || '');
-                    if (live.includes(host) || (techId === 'github-repo' && github.includes(host))) {
-                        addTechLink(techId, entry.dataset.projectId);
-                    }
-                });
-            });
-        }
-
-        const orderedIds = (set) => caseEntries
-            .map((entry) => entry.dataset.projectId)
-            .filter((id) => set.has(id));
-
-        const buildEvidenceLine = (label, projectIds) => {
-            const line = document.createElement('p');
-            line.className = 'skills-evidence';
-            const labelEl = document.createElement('span');
-            labelEl.className = 'skills-evidence-label';
-            labelEl.textContent = label;
-            const link = document.createElement('button');
-            link.type = 'button';
-            link.className = 'skills-evidence-link';
-            link.dataset.evidenceProjects = projectIds.join(',');
-            const names = projectIds.map((id) => projectLabels[id] || id);
-            link.textContent = `${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` · +${names.length - 3} more` : ''} →`;
-            link.setAttribute('aria-label', `Show projects: ${names.join(', ')}`);
-            line.append(labelEl, link);
-            return line;
-        };
-
-        /* Append "Used in →" proof to each of the 7 skill disciplines. */
-        document.querySelectorAll('#skills .skills-discipline').forEach((block) => {
-            const set = new Set();
-            block.querySelectorAll('[data-skill-id]').forEach((el) => {
-                (techToProjects.get(el.dataset.skillId) || []).forEach((id) => set.add(id));
-            });
-            if (set.size) block.appendChild(buildEvidenceLine('Used in', orderedIds(set)));
-        });
-
-        const deploymentBand = document.getElementById('skill-cat-deployment');
-        const deploymentTarget = deploymentBand?.querySelector('.skills-deployment-content');
-        if (deploymentTarget) {
-            Object.keys(deploymentHosts).forEach((techId) => {
-                const set = techToProjects.get(techId);
-                if (!set || !set.size) return;
-                const label = document.querySelector(`#skills [data-skill-id="${CSS.escape(techId)}"]`);
-                deploymentTarget.appendChild(
-                    buildEvidenceLine(label ? label.textContent.trim() : techId, orderedIds(set))
-                );
-            });
-        }
 
         const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
         let activeFilterIds = null;
@@ -406,33 +306,5 @@
             });
         });
 
-        /* Skills → Projects: click any skill entry or "Used in" proof line. */
-        document.querySelectorAll('#skills [data-skill-id]').forEach((el) => {
-            const techId = el.dataset.skillId;
-            const name = el.textContent.trim();
-            el.setAttribute('role', 'button');
-            el.setAttribute('tabindex', '0');
-            el.setAttribute('title', `View projects using ${name}`);
-            const activate = () => {
-                const set = techToProjects.get(techId);
-                const ids = set ? orderedIds(set) : [];
-                setProjectFilter(ids, ids.length ? name : null, true);
-            };
-            el.addEventListener('click', activate);
-            el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    activate();
-                }
-            });
-        });
-
-        const skillsAtlas = document.querySelector('.skills-atlas');
-        skillsAtlas?.addEventListener('click', (e) => {
-            const evidenceBtn = e.target.closest('.skills-evidence-link');
-            if (!evidenceBtn) return;
-            const ids = evidenceBtn.dataset.evidenceProjects.split(',').filter(Boolean);
-            setProjectFilter(ids, 'From Skills & Tools', true);
-        });
     }
 })();

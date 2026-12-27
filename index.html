@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="projects-carousel.css">
     <link rel="stylesheet" href="portfolio-flow.css">
     <link rel="stylesheet" href="leonardo-interactives.css">
-    <link rel="stylesheet" href="skills-editorial.css">
+    <link rel="stylesheet" href="digital-archive.css">
     <link rel="stylesheet" href="journey-chronicle.css">
     <script type="importmap">
     {
@@ -247,219 +247,186 @@
         <div class="atlas-door" aria-hidden="true"><span class="atlas-door-plane"></span><span class="atlas-door-crest"></span></div>
 
         <section class="section skills atlas-step" id="skills" aria-labelledby="skills-title">
-            <span id="tech-universe" aria-hidden="true"></span>
-            <div class="section-heading skills-editorial-header reveal">
+            <div class="da-header reveal">
                 <div>
                     <p class="section-kicker">04 / Skills &amp; Tools</p>
-                    <h2 id="skills-title">Craft, languages &amp;<br>the tools behind each build.</h2>
+                    <h2 class="da-title" id="skills-title">The Digital <em>Archive</em></h2>
                 </div>
-                <div class="skills-editorial-legend" aria-label="Skill classification key">
-                    <span class="skills-legend-item is-tech"><i class="skills-mark is-tech" aria-hidden="true"></i> Technologies</span>
-                    <span class="skills-legend-item is-tool"><i class="skills-mark is-tool" aria-hidden="true"></i> Tools &amp; Platforms</span>
+                <div class="da-header-aside">
+                    <p class="da-subtitle">Five curated folios of languages, systems and craft — scroll to bring each one into focus.</p>
+                    <p class="da-register">Folios 01 — 05 · Technical Index</p>
                 </div>
             </div>
 
-            <div class="skills-atlas reveal" role="region" aria-label="Index of technical skills and tools">
-                <span class="skills-atlas-corner tl" aria-hidden="true"></span>
-                <span class="skills-atlas-corner tr" aria-hidden="true"></span>
-                <span class="skills-atlas-corner bl" aria-hidden="true"></span>
-                <span class="skills-atlas-corner br" aria-hidden="true"></span>
+            <div class="da-track" id="digital-archive-track">
+                <div class="da-stage" id="digital-archive-stage" tabindex="0" role="region"
+                     aria-roledescription="archive" aria-label="The Digital Archive — Skills and Tools">
+                    <nav class="da-index" aria-label="Archive categories">
+                        <button type="button" class="da-index-btn" data-da-go="0" aria-current="true"><i></i>01</button>
+                        <button type="button" class="da-index-btn" data-da-go="1"><i></i>02</button>
+                        <button type="button" class="da-index-btn" data-da-go="2"><i></i>03</button>
+                        <button type="button" class="da-index-btn" data-da-go="3"><i></i>04</button>
+                        <button type="button" class="da-index-btn" data-da-go="4"><i></i>05</button>
+                    </nav>
 
-                <div class="skills-datum-rail" aria-hidden="true">
-                    <span>Technical Index</span>
-                    <span class="skills-datum-line"></span>
-                    <span>01 — 07 Disciplines</span>
-                </div>
+                    <div class="da-deck" id="digital-archive-deck">
+                        <article class="da-panel is-active" id="skill-cat-programming" data-da-panel="0" aria-label="01 Programming">
+                            <span class="da-panel-corner tl" aria-hidden="true"></span><span class="da-panel-corner tr" aria-hidden="true"></span>
+                            <span class="da-panel-corner bl" aria-hidden="true"></span><span class="da-panel-corner br" aria-hidden="true"></span>
+                            <div class="da-panel-top"><span class="da-panel-num">FOLIO 01</span><span class="da-panel-eyebrow">Foundations</span></div>
+                            <h3 class="da-panel-title">Programming</h3>
+                            <p class="da-panel-note">Core languages forming the foundation across AI systems, full-stack software, and algorithms coursework.</p>
+                            <div class="da-registers">
+                                <div class="da-register-block is-single">
+                                    <p class="da-register-label">Languages</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="python" style="--i:0">Python</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="cpp" style="--i:1">C++</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="javascript" style="--i:2">JavaScript</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="typescript" style="--i:3">TypeScript</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p class="da-evidence" aria-hidden="true"></p>
+                        </article>
 
-                <div class="skills-ledger-grid">
-                    <article class="skills-discipline" id="skill-cat-programming">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">01</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Programming</h3>
-                        </header>
-                        <p class="skills-discipline-note">Core languages forming the foundation across AI systems, full-stack software, and algorithms coursework.</p>
-                        <div class="skills-registers">
-                            <div class="skills-register">
-                                <p class="skills-register-label">Technologies</p>
-                                <ul class="skills-item-list is-inline">
-                                    <li><span class="skills-entry" data-skill-id="python"><i class="skills-mark is-tech" aria-hidden="true"></i>Python</span></li>
-                                    <li><span class="skills-entry" data-skill-id="cpp"><i class="skills-mark is-tech" aria-hidden="true"></i>C++</span></li>
-                                    <li><span class="skills-entry" data-skill-id="javascript"><i class="skills-mark is-tech" aria-hidden="true"></i>JavaScript</span></li>
-                                    <li><span class="skills-entry" data-skill-id="typescript"><i class="skills-mark is-tech" aria-hidden="true"></i>TypeScript</span></li>
-                                </ul>
+                        <article class="da-panel" id="skill-cat-ai" data-da-panel="1" aria-label="02 AI & Intelligence">
+                            <span class="da-panel-corner tl" aria-hidden="true"></span><span class="da-panel-corner tr" aria-hidden="true"></span>
+                            <span class="da-panel-corner bl" aria-hidden="true"></span><span class="da-panel-corner br" aria-hidden="true"></span>
+                            <div class="da-panel-top"><span class="da-panel-num">FOLIO 02</span><span class="da-panel-eyebrow">Generative Systems</span></div>
+                            <h3 class="da-panel-title">AI &amp; Intelligence</h3>
+                            <p class="da-panel-note">Generative AI architectures, retrieval pipelines, and model and voice APIs powering working products.</p>
+                            <div class="da-registers">
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Technologies</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="rag" style="--i:0">RAG</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="llm-apps" style="--i:1">LLM Applications</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="gemini" style="--i:2">Gemini API</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="langchain" style="--i:3">LangChain</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="langgraph" style="--i:4">LangGraph</button></li>
+                                    </ul>
+                                </div>
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Tools &amp; APIs</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="groq" style="--i:5">Groq</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="openrouter" style="--i:6">OpenRouter</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="assemblyai" style="--i:7">AssemblyAI</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="murf" style="--i:8">Murf AI</button></li>
+                                    </ul>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                            <p class="da-evidence" aria-hidden="true"></p>
+                        </article>
 
-                    <article class="skills-discipline" id="skill-cat-ai">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">02</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">AI &amp; Generative AI</h3>
-                        </header>
-                        <p class="skills-discipline-note">Generative AI architectures, retrieval pipelines, and model and voice APIs powering working products.</p>
-                        <div class="skills-registers is-split">
-                            <div class="skills-register">
-                                <p class="skills-register-label">Technologies</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry" data-skill-id="rag"><i class="skills-mark is-tech" aria-hidden="true"></i>RAG</span></li>
-                                    <li><span class="skills-entry" data-skill-id="llm-apps"><i class="skills-mark is-tech" aria-hidden="true"></i>LLM Applications</span></li>
-                                    <li><span class="skills-entry" data-skill-id="gemini"><i class="skills-mark is-tech" aria-hidden="true"></i>Gemini API</span></li>
-                                    <li><span class="skills-entry" data-skill-id="langchain"><i class="skills-mark is-tech" aria-hidden="true"></i>LangChain</span></li>
-                                    <li><span class="skills-entry" data-skill-id="langgraph"><i class="skills-mark is-tech" aria-hidden="true"></i>LangGraph</span></li>
-                                </ul>
+                        <article class="da-panel" id="skill-cat-frontend" data-da-panel="2" aria-label="03 Frontend">
+                            <span class="da-panel-corner tl" aria-hidden="true"></span><span class="da-panel-corner tr" aria-hidden="true"></span>
+                            <span class="da-panel-corner bl" aria-hidden="true"></span><span class="da-panel-corner br" aria-hidden="true"></span>
+                            <div class="da-panel-top"><span class="da-panel-num">FOLIO 03</span><span class="da-panel-eyebrow">Interfaces &amp; 3D</span></div>
+                            <h3 class="da-panel-title">Frontend</h3>
+                            <p class="da-panel-note">Interface technologies, 3D rendering libraries, styling frameworks, and build tools.</p>
+                            <div class="da-registers">
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Technologies</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="html" style="--i:0">HTML</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="css" style="--i:1">CSS</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="react" style="--i:2">React</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="threejs" style="--i:3">Three.js</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="r3f" style="--i:4">React Three Fiber</button></li>
+                                    </ul>
+                                </div>
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Tools &amp; Libraries</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="vite" style="--i:5">Vite</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="tailwind" style="--i:6">Tailwind CSS</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="react-router" style="--i:7">React Router</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="tanstack-query" style="--i:8">TanStack Query</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="recharts" style="--i:9">Recharts</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="drei" style="--i:10">Drei</button></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="skills-register">
-                                <p class="skills-register-label is-tool">Tools &amp; APIs</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry is-tool" data-skill-id="groq"><i class="skills-mark is-tool" aria-hidden="true"></i>Groq</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="openrouter"><i class="skills-mark is-tool" aria-hidden="true"></i>OpenRouter</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="assemblyai"><i class="skills-mark is-tool" aria-hidden="true"></i>AssemblyAI</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="murf"><i class="skills-mark is-tool" aria-hidden="true"></i>Murf AI</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
+                            <p class="da-evidence" aria-hidden="true"></p>
+                        </article>
 
-                    <article class="skills-discipline" id="skill-cat-frontend">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">03</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Frontend</h3>
-                        </header>
-                        <p class="skills-discipline-note">Interface technologies, 3D rendering libraries, styling frameworks, and build tools.</p>
-                        <div class="skills-registers is-split">
-                            <div class="skills-register">
-                                <p class="skills-register-label">Technologies</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry" data-skill-id="html"><i class="skills-mark is-tech" aria-hidden="true"></i>HTML</span></li>
-                                    <li><span class="skills-entry" data-skill-id="css"><i class="skills-mark is-tech" aria-hidden="true"></i>CSS</span></li>
-                                    <li><span class="skills-entry" data-skill-id="react"><i class="skills-mark is-tech" aria-hidden="true"></i>React</span></li>
-                                    <li><span class="skills-entry" data-skill-id="threejs"><i class="skills-mark is-tech" aria-hidden="true"></i>Three.js</span></li>
-                                    <li><span class="skills-entry" data-skill-id="r3f"><i class="skills-mark is-tech" aria-hidden="true"></i>React Three Fiber</span></li>
-                                </ul>
+                        <article class="da-panel" id="skill-cat-backend" data-da-panel="3" aria-label="04 Backend & Data">
+                            <span class="da-panel-corner tl" aria-hidden="true"></span><span class="da-panel-corner tr" aria-hidden="true"></span>
+                            <span class="da-panel-corner bl" aria-hidden="true"></span><span class="da-panel-corner br" aria-hidden="true"></span>
+                            <div class="da-panel-top"><span class="da-panel-num">FOLIO 04</span><span class="da-panel-eyebrow">Systems &amp; Storage</span></div>
+                            <h3 class="da-panel-title">Backend &amp; Data</h3>
+                            <p class="da-panel-note">Server runtimes, API frameworks, relational and vector storage, validation, OCR, and document processing.</p>
+                            <div class="da-registers">
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Runtimes &amp; APIs</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="nodejs" style="--i:0">Node.js</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="express" style="--i:1">Express.js</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="flask" style="--i:2">Flask</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="fastapi" style="--i:3">FastAPI</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="fastify" style="--i:4">Fastify</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="zod" style="--i:5">Zod</button></li>
+                                    </ul>
+                                </div>
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Data &amp; Processing</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="sql" style="--i:6">SQL</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="mongodb" style="--i:7">MongoDB</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="chromadb" style="--i:8">ChromaDB</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="postgresql" style="--i:9">PostgreSQL / PGlite</button></li>
+                                        <li><button type="button" class="da-skill is-core" data-skill-id="sqlite" style="--i:10">SQLite</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="prisma" style="--i:11">Prisma</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="drizzle" style="--i:12">Drizzle ORM</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="tesseract" style="--i:13">Tesseract.js</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="pymupdf" style="--i:14">PyMuPDF</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="numpy" style="--i:15">NumPy</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="steam-api" style="--i:16">Steam Store API</button></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="skills-register">
-                                <p class="skills-register-label is-tool">Tools &amp; Libraries</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry is-tool" data-skill-id="vite"><i class="skills-mark is-tool" aria-hidden="true"></i>Vite</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="tailwind"><i class="skills-mark is-tool" aria-hidden="true"></i>Tailwind CSS</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="react-router"><i class="skills-mark is-tool" aria-hidden="true"></i>React Router</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="tanstack-query"><i class="skills-mark is-tool" aria-hidden="true"></i>TanStack Query</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="recharts"><i class="skills-mark is-tool" aria-hidden="true"></i>Recharts</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="drei"><i class="skills-mark is-tool" aria-hidden="true"></i>Drei</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
+                            <p class="da-evidence" aria-hidden="true"></p>
+                        </article>
 
-                    <article class="skills-discipline" id="skill-cat-backend">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">04</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Backend</h3>
-                        </header>
-                        <p class="skills-discipline-note">Server runtimes, API frameworks, validation schemas, OCR, and document-processing tools.</p>
-                        <div class="skills-registers is-split">
-                            <div class="skills-register">
-                                <p class="skills-register-label">Technologies</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry" data-skill-id="nodejs"><i class="skills-mark is-tech" aria-hidden="true"></i>Node.js</span></li>
-                                    <li><span class="skills-entry" data-skill-id="express"><i class="skills-mark is-tech" aria-hidden="true"></i>Express.js</span></li>
-                                    <li><span class="skills-entry" data-skill-id="flask"><i class="skills-mark is-tech" aria-hidden="true"></i>Flask</span></li>
-                                    <li><span class="skills-entry" data-skill-id="fastapi"><i class="skills-mark is-tech" aria-hidden="true"></i>FastAPI</span></li>
-                                    <li><span class="skills-entry" data-skill-id="fastify"><i class="skills-mark is-tech" aria-hidden="true"></i>Fastify</span></li>
-                                </ul>
+                        <article class="da-panel" id="skill-cat-tools" data-da-panel="4" aria-label="05 Tools & Platforms">
+                            <span class="da-panel-corner tl" aria-hidden="true"></span><span class="da-panel-corner tr" aria-hidden="true"></span>
+                            <span class="da-panel-corner bl" aria-hidden="true"></span><span class="da-panel-corner br" aria-hidden="true"></span>
+                            <div class="da-panel-top"><span class="da-panel-num">FOLIO 05</span><span class="da-panel-eyebrow">Workflow &amp; Delivery</span></div>
+                            <h3 class="da-panel-title">Tools &amp; Platforms</h3>
+                            <p class="da-panel-note">Version control, API testing, notebooks, model hubs, automation, and the platforms serving every deployed build.</p>
+                            <div class="da-registers">
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Tools &amp; Software</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="git" style="--i:0">Git</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="github" style="--i:1">GitHub</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="postman" style="--i:2">Postman</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="colab" style="--i:3">Google Colab</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="huggingface" style="--i:4">Hugging Face</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="n8n" style="--i:5">n8n</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="monaco" style="--i:6">Monaco Editor</button></li>
+                                    </ul>
+                                </div>
+                                <div class="da-register-block">
+                                    <p class="da-register-label">Deployment</p>
+                                    <ul class="da-skills">
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="vercel" style="--i:7">Vercel</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="render" style="--i:8">Render</button></li>
+                                        <li><button type="button" class="da-skill is-tool" data-skill-id="github-repo" style="--i:9">GitHub Repositories</button></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="skills-register">
-                                <p class="skills-register-label is-tool">Tools &amp; Libraries</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry is-tool" data-skill-id="zod"><i class="skills-mark is-tool" aria-hidden="true"></i>Zod</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="tesseract"><i class="skills-mark is-tool" aria-hidden="true"></i>Tesseract.js</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="pymupdf"><i class="skills-mark is-tool" aria-hidden="true"></i>PyMuPDF</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="numpy"><i class="skills-mark is-tool" aria-hidden="true"></i>NumPy</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="steam-api"><i class="skills-mark is-tool" aria-hidden="true"></i>Steam Store API</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="skills-discipline" id="skill-cat-databases">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">05</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Databases</h3>
-                        </header>
-                        <p class="skills-discipline-note">Relational, document, embedded, and vector storage systems paired with modern ORMs.</p>
-                        <div class="skills-registers is-split">
-                            <div class="skills-register">
-                                <p class="skills-register-label">Technologies</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry" data-skill-id="sql"><i class="skills-mark is-tech" aria-hidden="true"></i>SQL</span></li>
-                                    <li><span class="skills-entry" data-skill-id="mongodb"><i class="skills-mark is-tech" aria-hidden="true"></i>MongoDB</span></li>
-                                    <li><span class="skills-entry" data-skill-id="chromadb"><i class="skills-mark is-tech" aria-hidden="true"></i>ChromaDB</span></li>
-                                    <li><span class="skills-entry" data-skill-id="postgresql"><i class="skills-mark is-tech" aria-hidden="true"></i>PostgreSQL / PGlite</span></li>
-                                    <li><span class="skills-entry" data-skill-id="sqlite"><i class="skills-mark is-tech" aria-hidden="true"></i>SQLite</span></li>
-                                </ul>
-                            </div>
-                            <div class="skills-register">
-                                <p class="skills-register-label is-tool">ORMs &amp; Tools</p>
-                                <ul class="skills-item-list">
-                                    <li><span class="skills-entry is-tool" data-skill-id="prisma"><i class="skills-mark is-tool" aria-hidden="true"></i>Prisma</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="drizzle"><i class="skills-mark is-tool" aria-hidden="true"></i>Drizzle ORM</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="skills-discipline" id="skill-cat-devtools">
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">06</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Developer Tools</h3>
-                        </header>
-                        <p class="skills-discipline-note">Version control, API testing, notebooks, model hubs, automation, and code editing software.</p>
-                        <div class="skills-registers">
-                            <div class="skills-register">
-                                <p class="skills-register-label is-tool">Tools &amp; Software</p>
-                                <ul class="skills-item-list is-inline">
-                                    <li><span class="skills-entry is-tool" data-skill-id="git"><i class="skills-mark is-tool" aria-hidden="true"></i>Git</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="github"><i class="skills-mark is-tool" aria-hidden="true"></i>GitHub</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="postman"><i class="skills-mark is-tool" aria-hidden="true"></i>Postman</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="colab"><i class="skills-mark is-tool" aria-hidden="true"></i>Google Colab</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="huggingface"><i class="skills-mark is-tool" aria-hidden="true"></i>Hugging Face</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="n8n"><i class="skills-mark is-tool" aria-hidden="true"></i>n8n</span></li>
-                                    <li><span class="skills-entry is-tool" data-skill-id="monaco"><i class="skills-mark is-tool" aria-hidden="true"></i>Monaco Editor</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <article class="skills-deployment-band" id="skill-cat-deployment">
-                    <div>
-                        <header class="skills-discipline-head">
-                            <span class="skills-discipline-num">07</span>
-                            <span class="skills-discipline-rule" aria-hidden="true"></span>
-                            <h3 class="skills-discipline-title">Deployment Tools</h3>
-                        </header>
-                        <p class="skills-discipline-note">Hosting platforms and source delivery pipelines serving live deployed portfolio applications.</p>
+                            <p class="da-evidence" aria-hidden="true"></p>
+                        </article>
                     </div>
-                    <div class="skills-deployment-content">
-                        <p class="skills-register-label is-tool">Platforms &amp; Delivery</p>
-                        <ul class="skills-deployment-items">
-                            <li><span class="skills-entry is-tool" data-skill-id="vercel"><i class="skills-mark is-tool" aria-hidden="true"></i>Vercel</span></li>
-                            <li><span class="skills-entry is-tool" data-skill-id="render"><i class="skills-mark is-tool" aria-hidden="true"></i>Render</span></li>
-                            <li><span class="skills-entry is-tool" data-skill-id="github-repo"><i class="skills-mark is-tool" aria-hidden="true"></i>GitHub Repositories</span></li>
-                        </ul>
-                    </div>
-                </article>
 
-                <div class="skills-colophon" aria-hidden="true">
-                    <span class="skills-colophon-line"></span>
-                    <span class="skills-colophon-diamond"></span>
-                    <span class="skills-colophon-line"></span>
+                    <div class="da-progress" aria-hidden="true">
+                        <span id="da-progress-label">01 / 05</span>
+                        <span class="da-progress-line"><span id="da-progress-fill"></span></span>
+                        <span>Scroll to explore</span>
+                    </div>
                 </div>
             </div>
 
@@ -467,7 +434,6 @@
                 <a class="chapter-bridge-btn" href="#journey" data-chapter-go="journey"><span>Next · <b>05 Journey</b></span><span class="chapter-bridge-arrow" aria-hidden="true">↓</span></a>
             </div>
         </section>
-
         <div class="atlas-door" aria-hidden="true"><span class="atlas-door-plane"></span><span class="atlas-door-crest"></span></div>
 
         <section class="section journey atlas-step" id="journey" aria-labelledby="journey-title">
@@ -860,6 +826,7 @@
     <script src="script.js"></script>
     <script src="journey-chronicle.js"></script>
     <script src="projects-carousel.js"></script>
+    <script src="digital-archive.js"></script>
     <script src="portfolio-flow.js"></script>
     <script src="orbit-hero.js"></script>
     <script type="module" src="about-3d.js"></script>
