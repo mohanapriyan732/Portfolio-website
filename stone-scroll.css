@@ -395,6 +395,14 @@
 .stone-house.sh-calm .sh-frame { position: relative; }
 .stone-house.sh-calm .sh-handover { opacity: 1; }
 
+/* Keep right-aligned story chrome clear of the fixed progress rail. */
+@media (min-width: 901px) {
+    .stone-house .sh-frame-bar,
+    .stone-house .sh-scroll-cue {
+        right: max(var(--sh-edge), 68px);
+    }
+}
+
 @media (max-width: 900px) {
     .stone-house .sh-segment { height: 380svh; }
     .stone-house .ab3d-scrim {

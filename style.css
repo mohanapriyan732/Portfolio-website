@@ -188,7 +188,7 @@ img {
 .section,
 .footer {
     /* Keep a clear right gutter for the fixed atlas rail (right:20px, ~30px wide). */
-    width: min(1180px, calc(100% - 120px));
+    width: min(1180px, calc(100% - 140px));
     margin-inline: auto;
 }
 
@@ -1519,7 +1519,7 @@ img {
 
 .education-programme {
     margin: 0 0 28px;
-    color: #dfe4eb;
+    color: #6b6357;
     font-size: 1.05rem;
 }
 
@@ -2175,11 +2175,6 @@ img {
 
     .button {
         width: 100%;
-    }
-
-    .contact-actions .copy-email-button {
-        width: auto;
-        justify-self: start;
     }
 
     .hero-detail {

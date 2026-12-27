@@ -33,6 +33,14 @@
         });
     });
 
+    /* Below this width the pinned orbit stage is cramped (phones, small tablets).
+       Keep the authored editorial case-study stream instead and still expose the
+       tech map so Skills evidence links and the project filters keep working. */
+    if (stream.clientWidth <= 780) {
+        window.projectsCarousel = { techMap };
+        return;
+    }
+
     const slides = entries.map((entry, index) => {
         const id = entry.dataset.projectId;
         const meta = META[id] || { t1: '', t2: '', accent: '#e8c9a0' };
@@ -61,8 +69,6 @@
     const scrollSteps = (n, loop) => Math.max(0, loop ? n : n - 1);
     const stripStart = (index, n, visible) =>
         n <= visible ? 0 : Math.max(0, Math.min(index - 1, n - visible));
-    const fitSize = (chars, max, width, em) =>
-        Math.min(max, width / (Math.max(1, chars) * em));
 
     const ORBIT_X = 299;
     const ORBIT_Y = -450;
@@ -195,29 +201,56 @@
         const t1 = document.createElement('span');
         t1.className = 'dsh-t1';
         t1.textContent = slide.t1;
-        t1.style.fontSize = `${fitSize(slide.t1.length, 40, 292, 0.5).toFixed(1)}px`;
         const t2 = document.createElement('span');
         t2.className = 'dsh-t2';
         t2.textContent = slide.t2;
-        t2.style.fontSize = `${fitSize(slide.t2.length, 48, 288, 0.58).toFixed(1)}px`;
         title.append(t1, t2);
         head.append(eyebrow, title);
         headHost.appendChild(head);
         return head;
     });
 
+    /* Fit each title to the actual column width using real font metrics, so
+       long single words never run into the detail card or clip on resize. */
+    function fitTitles() {
+        const headRect = headHost.getBoundingClientRect();
+        if (!headRect.width || !heads.length) return;
+        const narrow = root.clientWidth <= 780;
+        const maxSizes = narrow ? [32, 38] : [40, 48];
+        heads.forEach((head) => {
+            [head.querySelector('.dsh-t1'), head.querySelector('.dsh-t2')].forEach((el, k) => {
+                if (!el) return;
+                const max = maxSizes[k];
+                el.style.fontSize = '100px';
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const widthAt100 = range.getBoundingClientRect().width;
+                const size = widthAt100
+                    ? Math.min(max, (headRect.width / (widthAt100 / 100)) * 0.99)
+                    : max;
+                el.style.fontSize = `${Math.max(16, Math.floor(size * 10) / 10)}px`;
+            });
+        });
+    }
+
     const bodies = slides.map((slide) => {
         const body = document.createElement('div');
         body.className = 'dsh-body';
         body.innerHTML = `
-            <div class="dsh-rate">
-                <span class="dsh-badge" style="background:${esc(slide.accent)}">${esc(slide.number)}</span>
-                <span class="dsh-num-label">${slide.featured ? 'Featured build' : 'Selected work'}</span>
+            <div class="dsh-pane dsh-pane-overview is-active">
+                <div class="dsh-rate">
+                    <span class="dsh-badge" style="background:${esc(slide.accent)}">${esc(slide.number)}</span>
+                    <span class="dsh-num-label">${slide.featured ? 'Featured build' : 'Selected work'}</span>
+                </div>
+                <p class="dsh-kit">${esc(slide.category)}</p>
+                <p class="dsh-desc">${esc(slide.summary)}</p>
+                ${slide.featured ? '<span class="dsh-featured">Featured</span>' : ''}
             </div>
-            <p class="dsh-kit">${esc(slide.category)}</p>
-            <p class="dsh-desc">${esc(slide.summary)}</p>
-            ${slide.stackHTML}
-            ${slide.featured ? '<span class="dsh-featured">Featured</span>' : ''}
+            <div class="dsh-pane dsh-pane-stack">
+                <p class="dsh-kit">${esc(slide.category)}</p>
+                <div class="dsh-stack">${slide.stackHTML}</div>
+                ${slide.featured ? '<span class="dsh-featured">Featured</span>' : ''}
+            </div>
         `;
         bodiesHost.appendChild(body);
         return body;
@@ -414,8 +447,13 @@
     }
 
     /* Scroll-driven pinning — one stretch per project, endless both ways. */
+    const stickyOffset = () => {
+        const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+        const barH = indexBar ? indexBar.offsetHeight : 60;
+        return headerH + barH;
+    };
     const trackTop = () => track.getBoundingClientRect().top + window.scrollY;
-    const scrollSpan = () => Math.max(1, track.offsetHeight - root.offsetHeight);
+    const scrollSpan = () => Math.max(1, track.offsetHeight - root.offsetHeight - stickyOffset());
     /* Scroll stops on the last project so the page can continue into Education;
        arrows, dots and thumbnails still wrap cyclically. */
     const steps = () => scrollSteps(visibleIds.length, false);
@@ -423,11 +461,16 @@
     function sizeTrack() {
         const barH = indexBar ? indexBar.offsetHeight : 60;
         root.style.setProperty('--bar-h', `${barH}px`);
-        const stageH = window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72) - barH - 24;
-        track.style.height = `${Math.max(stageH, 420) * (1 + steps() * SCROLL_PER_DISH)}px`;
+        const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+        /* Reserve the sticky top offset so the full travel distance stays pinned,
+           including the first and last project segments. */
+        const rootH = root.offsetHeight;
+        const travel = rootH * Math.max(1, steps()) * SCROLL_PER_DISH;
+        track.style.height = `${headerH + barH + rootH + travel}px`;
         const w = root.clientWidth;
         const h = root.clientHeight;
         canvas.style.setProperty('--dsh-s', String(Math.min(w / 960, h / 520, 1.35)));
+        fitTitles();
     }
 
     function selectBySegment(seg, dir) {
@@ -478,8 +521,9 @@
                 t.setAttribute('aria-selected', String(t === tab));
             });
             bodies.forEach((body) => {
-                body.querySelectorAll('.dsh-desc, .dsh-ing')[0]?.style.setProperty('display', activeTab === 'overview' ? '' : 'none');
-                body.querySelectorAll('.dsh-desc, .dsh-ing')[1]?.style.setProperty('display', activeTab === 'stack' ? '' : 'none');
+                body.querySelectorAll('.dsh-pane').forEach((pane) => {
+                    pane.classList.toggle('is-active', pane.classList.contains(`dsh-pane-${activeTab}`));
+                });
             });
         });
     });
@@ -551,6 +595,8 @@
     document.addEventListener('projects-filter-changed', (event) => setFilter(event.detail?.ids));
 
     sizeTrack();
+    if (document.fonts?.ready) document.fonts.ready.then(fitTitles);
+    window.addEventListener('load', fitTitles);
     const rest = arcRest(0);
     arcState = { a0: rest[0], a1: rest[1] };
     drawArc(rest[0], rest[1]);

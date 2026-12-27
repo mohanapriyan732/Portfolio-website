@@ -260,7 +260,7 @@
     position: absolute;
     left: 404px;
     top: 100px;
-    width: 292px;
+    width: 300px;
     height: 146px;
 }
 
@@ -424,6 +424,54 @@
 .dsh-body.is-active {
     visibility: visible;
     opacity: 1;
+}
+
+.dsh-pane {
+    display: none;
+}
+
+.dsh-pane.is-active {
+    display: block;
+}
+
+/* Compact technology register inside the glass detail card, matching the
+   editorial stack list without inheriting its larger page rhythm. */
+.dsh-stack .case-stack-label {
+    margin: 0 0 6px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #827664;
+}
+
+.dsh-stack .case-stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dsh-stack .case-stack-list li {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.45;
+    color: #4f483e;
+}
+
+.dsh-stack .case-stack-list li:not(:last-child)::after {
+    content: "\25C6";
+    display: inline-block;
+    margin: 0 6px;
+    color: #b8924a;
+    font-size: 0.5rem;
+    font-weight: 700;
 }
 
 .dsh-rate {
@@ -611,88 +659,6 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-}
-
-@container (max-width: 780px) {
-    .dsh-root {
-        height: calc(100svh - var(--header-height, 72px) - var(--bar-h, 60px) - 12px);
-        min-height: 0;
-    }
-
-    .dsh-canvas {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        height: 100%;
-        transform: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 12px 14px;
-        gap: 8px;
-    }
-
-    .dsh-arc {
-        position: absolute;
-        width: 200%;
-        height: auto;
-        left: -60%;
-        top: -20px;
-    }
-
-    .dsh-top {
-        position: relative;
-        left: auto;
-        right: auto;
-        top: auto;
-        width: 100%;
-        gap: 12px;
-    }
-
-    .dsh-pager,
-    .dsh-strip {
-        display: none;
-    }
-
-    .dsh-plates {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: min(58vw, 260px);
-        height: min(37vw, 166px);
-    }
-
-    .dsh-head {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        height: 96px;
-        text-align: center;
-    }
-
-    .dsh-acts {
-        position: relative;
-        left: auto;
-        top: auto;
-        justify-content: center;
-        gap: 14px;
-    }
-
-    .dsh-card {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        max-width: 460px;
-        padding: 12px 14px;
-    }
-
-    .dsh-desc {
-        min-height: 0;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
