@@ -374,6 +374,64 @@
     background: #b8924a;
 }
 
+.skills-entry[data-skill-id] {
+    cursor: pointer;
+}
+
+.skills-entry[data-skill-id]:focus-visible,
+.skills-evidence-link:focus-visible {
+    outline: 2px solid #b8924a;
+    outline-offset: 3px;
+}
+
+.skills-entry.is-filter-source {
+    color: #8d6b2d;
+}
+
+.skills-entry.is-filter-source::after {
+    transform: scaleX(1);
+}
+
+/* Evidence line connecting each discipline to real projects */
+.skills-evidence {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 20px 0 0;
+    padding-top: 13px;
+    border-top: 1px solid rgba(184, 146, 74, 0.3);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: #6b6357;
+}
+
+.skills-evidence-label {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #8d6b2d;
+}
+
+.skills-evidence-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(184, 146, 74, 0.45);
+    padding: 0 0 1px;
+    cursor: pointer;
+    color: #1b1814;
+    font: inherit;
+    text-align: left;
+    transition: color 200ms ease, border-color 200ms ease;
+}
+
+.skills-evidence-link:hover,
+.skills-evidence-link:focus-visible {
+    color: #8d6b2d;
+    border-bottom-color: #8d6b2d;
+}
+
 /* Full-width concluding band for 07 Deployment Tools */
 .skills-deployment-band {
     display: grid;

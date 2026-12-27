@@ -46,7 +46,16 @@
 
     /* ---------- scroll-driven 3D section transitions ---------- */
     const doors = [...document.querySelectorAll(".atlas-door")];
-    const steps = [...document.querySelectorAll(".section.atlas-step")];
+    /* Exclude the tall pinned Projects orbit (and its Education handover) from
+       the 3D hinge: perspective foreshortening on a 2000px+ section leaves a
+       large phantom void before the next section. */
+    const steps = [...document.querySelectorAll(".section.atlas-step")]
+        .filter((section) => section.id !== "projects" && section.id !== "education");
+    ["projects", "education"].forEach((id) => {
+        const el = document.getElementById(id);
+        el?.style.removeProperty("--step-rx");
+        el?.style.removeProperty("--step-z");
+    });
 
     const cache = new WeakMap();
     const write = (el, prop, value) => {

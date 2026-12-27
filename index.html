@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="orbit-hero.css">
     <link rel="stylesheet" href="stone-scroll.css">
     <link rel="stylesheet" href="projects-editorial.css">
+    <link rel="stylesheet" href="projects-carousel.css">
     <link rel="stylesheet" href="portfolio-flow.css">
     <link rel="stylesheet" href="leonardo-interactives.css">
     <link rel="stylesheet" href="skills-editorial.css">
@@ -491,15 +492,27 @@
                 </div>
                 <div class="projects-header-aside">
                     <p>AI tools, learning platforms, and full-stack software built from curiosity.</p>
-                    <nav class="projects-index-nav" aria-label="Jump to project">
-                        <a href="#project-pdf">01</a>
-                        <a href="#project-nancy">02</a>
-                        <a href="#project-fraudshield">03</a>
-                        <a href="#project-noevanta">04</a>
-                        <a href="#project-lifeos">05</a>
-                        <a href="#project-playverse">06</a>
-                    </nav>
                 </div>
+            </div>
+
+            <div class="projects-index-bar" id="projects-index-bar">
+                <div class="projects-filter-group" role="group" aria-label="Filter projects by focus">
+                    <button type="button" class="projects-filter-btn is-active" data-project-filter="all" aria-pressed="true">All <span>06</span></button>
+                    <button type="button" class="projects-filter-btn" data-project-filter="ai" aria-pressed="false">AI &amp; GenAI <span>03</span></button>
+                    <button type="button" class="projects-filter-btn" data-project-filter="product" aria-pressed="false">Software &amp; Platforms <span>03</span></button>
+                </div>
+                <nav class="projects-index-nav" aria-label="Jump to project">
+                    <a href="#project-pdf" aria-label="01 AI PDF Learner" title="01 · AI PDF Learner">01</a>
+                    <a href="#project-nancy" aria-label="02 Nancy AI" title="02 · Nancy AI">02</a>
+                    <a href="#project-fraudshield" aria-label="03 FraudShield AI" title="03 · FraudShield AI">03</a>
+                    <a href="#project-noevanta" aria-label="04 Noevanta" title="04 · Noevanta">04</a>
+                    <a href="#project-lifeos" aria-label="05 LifeOS" title="05 · LifeOS">05</a>
+                    <a href="#project-playverse" aria-label="06 PLAYVERSE" title="06 · PLAYVERSE">06</a>
+                </nav>
+                <p class="projects-index-status" id="projects-index-status" role="status" aria-live="polite" hidden>
+                    <span id="projects-index-status-text"></span>
+                    <button type="button" id="projects-filter-clear">Clear filter ×</button>
+                </p>
             </div>
 
             <div class="case-stream">
@@ -614,7 +627,7 @@
                     </div>
                 </article>
 
-                <article class="case-entry is-reversed reveal" id="project-noevanta" data-project-id="noevanta">
+                <article class="case-entry is-reversed is-featured reveal" id="project-noevanta" data-project-id="noevanta">
                     <figure class="case-media">
                         <button class="case-plate-button" type="button" data-project-open="noevanta" aria-label="Open Noevanta case study">
                             <div class="case-plate">
@@ -630,6 +643,7 @@
                             <span class="case-num">04</span>
                             <span class="case-meta-rule" aria-hidden="true"></span>
                             <span class="case-category">AI-Powered Learning Platform</span>
+                            <span class="case-featured-tag">Featured</span>
                         </div>
                         <h3 class="case-title"><button type="button" data-project-open="noevanta">Noevanta</button></h3>
                         <p class="case-summary">An AI-powered learning platform that turns study materials into evidence-backed understanding through Socratic learning, programming viva and adaptive revision.</p>
@@ -845,6 +859,7 @@
 
     <script src="script.js"></script>
     <script src="journey-chronicle.js"></script>
+    <script src="projects-carousel.js"></script>
     <script src="portfolio-flow.js"></script>
     <script src="orbit-hero.js"></script>
     <script type="module" src="about-3d.js"></script>

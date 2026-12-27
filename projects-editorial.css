@@ -3,6 +3,16 @@
 
 .section.projects {
     position: relative;
+    padding-bottom: 48px;
+}
+
+/* Tighter handover into Education — remove the excessive vertical void */
+.section.projects + .atlas-door {
+    height: 48px;
+}
+
+.section.education {
+    padding-top: 56px;
 }
 
 .projects-editorial-header {
@@ -65,9 +75,124 @@
 }
 
 .projects-index-nav a:hover,
-.projects-index-nav a:focus-visible {
+.projects-index-nav a:focus-visible,
+.projects-index-nav a.is-available {
     color: #1b1814;
     border-bottom-color: #b8924a;
+}
+
+.projects-index-nav a.is-muted {
+    opacity: 0.32;
+}
+
+/* Sticky index + filter bar above the editorial case stream */
+.projects-index-bar {
+    position: sticky;
+    top: var(--header-height, 72px);
+    z-index: 18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 12px clamp(14px, 2vw, 24px);
+    margin-bottom: clamp(20px, 3vw, 36px);
+    background: rgba(250, 248, 243, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(184, 146, 74, 0.45);
+}
+
+.projects-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 4px 18px;
+    flex-wrap: wrap;
+}
+
+.projects-filter-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    padding: 5px 0;
+    cursor: pointer;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #6b6357;
+    transition: color 200ms ease, border-color 200ms ease;
+}
+
+.projects-filter-btn span {
+    margin-left: 5px;
+    font-size: 0.66rem;
+    color: #a1834d;
+    font-variant-numeric: tabular-nums;
+}
+
+.projects-filter-btn:hover,
+.projects-filter-btn:focus-visible,
+.projects-filter-btn.is-active {
+    color: #1b1814;
+    border-bottom-color: #b8924a;
+}
+
+.projects-filter-btn:focus-visible,
+.projects-index-nav a:focus-visible,
+.projects-index-status button:focus-visible {
+    outline: 2px solid #b8924a;
+    outline-offset: 3px;
+}
+
+.projects-index-status {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: #6b6357;
+}
+
+.projects-index-status[hidden] {
+    display: none;
+}
+
+.projects-index-status button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    cursor: pointer;
+    color: #8d6b2d;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Featured marker & filtered states */
+.case-featured-tag {
+    margin-left: auto;
+    padding: 3px 8px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8d6b2d;
+    border: 1px solid rgba(184, 146, 74, 0.55);
+}
+
+.case-entry.is-filtered-out {
+    display: none;
+}
+
+.case-entry.is-filter-match {
+    background: linear-gradient(90deg, rgba(184, 146, 74, 0.05) 0%, transparent 55%);
 }
 
 /* Vertical editorial case-study stream */
@@ -404,6 +529,11 @@
         justify-content: flex-start;
     }
 
+    .projects-index-bar {
+        justify-content: flex-start;
+        top: var(--header-height, 64px);
+    }
+
     .case-entry,
     .case-entry.is-reversed {
         grid-template-columns: 1fr;
@@ -424,6 +554,11 @@
 
     .case-meta-line {
         margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .case-featured-tag {
+        margin-left: 0;
     }
 
     .case-summary {

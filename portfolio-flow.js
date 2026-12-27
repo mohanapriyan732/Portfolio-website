@@ -119,8 +119,9 @@
         },
 
         focusProject(projectId) {
+            if (projectId) window.projectsCarousel?.selectProject(projectId);
             const entry = projectId
-                ? document.querySelector(`#projects [data-project-id="${CSS.escape(projectId)}"]`)
+                ? document.querySelector(`#projects .pc-card[data-project-id="${CSS.escape(projectId)}"], #projects .case-entry[data-project-id="${CSS.escape(projectId)}"]`)
                 : null;
             const destination = entry || document.getElementById('projects');
             if (!destination) return;
@@ -217,4 +218,221 @@
             portfolioFlow.goToSection(btn.dataset.chapterGo);
         });
     });
+
+    /* ---------- Skill evidence lines + sticky project index & filters ---------- */
+    const caseEntries = [...document.querySelectorAll('#projects .pc-card[data-project-id], #projects .case-entry[data-project-id]')];
+    const projectsSection = document.getElementById('projects');
+    const indexBar = document.getElementById('projects-index-bar');
+    const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
+    const indexLinks = [...document.querySelectorAll('.projects-index-nav a')];
+    const statusBar = document.getElementById('projects-index-status');
+    const statusText = document.getElementById('projects-index-status-text');
+    const clearFilterBtn = document.getElementById('projects-filter-clear');
+
+    if (caseEntries.length && indexBar) {
+        const projectLabels = {
+            pdf: 'AI PDF Learner',
+            nancy: 'Nancy AI',
+            fraudshield: 'FraudShield AI',
+            noevanta: 'Noevanta',
+            lifeos: 'LifeOS',
+            playverse: 'PLAYVERSE'
+        };
+        const filterGroups = {
+            all: caseEntries.map((entry) => entry.dataset.projectId),
+            ai: ['pdf', 'nancy', 'noevanta'],
+            product: ['fraudshield', 'lifeos', 'playverse']
+        };
+        const filterLabels = {
+            all: null,
+            ai: 'AI & GenAI',
+            product: 'Software & Platforms'
+        };
+
+        /* Map each normalized tech id to the projects that actually tag it. */
+        const techToProjects = new Map();
+        const addTechLink = (techId, projectId) => {
+            if (!techToProjects.has(techId)) techToProjects.set(techId, new Set());
+            techToProjects.get(techId).add(projectId);
+        };
+        if (window.projectsCarousel?.techMap) {
+            window.projectsCarousel.techMap.forEach((set, techId) => {
+                set.forEach((projectId) => addTechLink(techId, projectId));
+            });
+        } else {
+            caseEntries.forEach((entry) => {
+                const projectId = entry.dataset.projectId;
+                entry.querySelectorAll('.proj-tech-item[data-flow-tech]').forEach((el) => {
+                    addTechLink(el.dataset.flowTech, projectId);
+                });
+            });
+        }
+        /* Every build is version-controlled on GitHub. */
+        ['git', 'github'].forEach((techId) => {
+            caseEntries.forEach((entry) => addTechLink(techId, entry.dataset.projectId));
+        });
+        /* Deployment evidence comes from the live URLs in projectCaseStudies. */
+        const deploymentHosts = {
+            vercel: 'vercel.app',
+            render: 'onrender.com',
+            'github-repo': 'github.com'
+        };
+        if (typeof projectCaseStudies !== 'undefined') {
+            Object.entries(deploymentHosts).forEach(([techId, host]) => {
+                caseEntries.forEach((entry) => {
+                    const study = projectCaseStudies[entry.dataset.projectId];
+                    if (!study) return;
+                    const live = String(study.live || '');
+                    const github = String(study.github || '');
+                    if (live.includes(host) || (techId === 'github-repo' && github.includes(host))) {
+                        addTechLink(techId, entry.dataset.projectId);
+                    }
+                });
+            });
+        }
+
+        const orderedIds = (set) => caseEntries
+            .map((entry) => entry.dataset.projectId)
+            .filter((id) => set.has(id));
+
+        const buildEvidenceLine = (label, projectIds) => {
+            const line = document.createElement('p');
+            line.className = 'skills-evidence';
+            const labelEl = document.createElement('span');
+            labelEl.className = 'skills-evidence-label';
+            labelEl.textContent = label;
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'skills-evidence-link';
+            link.dataset.evidenceProjects = projectIds.join(',');
+            const names = projectIds.map((id) => projectLabels[id] || id);
+            link.textContent = `${names.slice(0, 3).join(' · ')}${names.length > 3 ? ` · +${names.length - 3} more` : ''} →`;
+            link.setAttribute('aria-label', `Show projects: ${names.join(', ')}`);
+            line.append(labelEl, link);
+            return line;
+        };
+
+        /* Append "Used in →" proof to each of the 7 skill disciplines. */
+        document.querySelectorAll('#skills .skills-discipline').forEach((block) => {
+            const set = new Set();
+            block.querySelectorAll('[data-skill-id]').forEach((el) => {
+                (techToProjects.get(el.dataset.skillId) || []).forEach((id) => set.add(id));
+            });
+            if (set.size) block.appendChild(buildEvidenceLine('Used in', orderedIds(set)));
+        });
+
+        const deploymentBand = document.getElementById('skill-cat-deployment');
+        const deploymentTarget = deploymentBand?.querySelector('.skills-deployment-content');
+        if (deploymentTarget) {
+            Object.keys(deploymentHosts).forEach((techId) => {
+                const set = techToProjects.get(techId);
+                if (!set || !set.size) return;
+                const label = document.querySelector(`#skills [data-skill-id="${CSS.escape(techId)}"]`);
+                deploymentTarget.appendChild(
+                    buildEvidenceLine(label ? label.textContent.trim() : techId, orderedIds(set))
+                );
+            });
+        }
+
+        const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
+        let activeFilterIds = null;
+
+        const setProjectFilter = (ids, label, scroll = false) => {
+            const showAll = !ids || !ids.length || ids.length === caseEntries.length;
+            const visibleIds = showAll ? filterGroups.all : ids;
+            activeFilterIds = showAll && !label ? null : visibleIds;
+
+            caseEntries.forEach((entry) => {
+                const visible = visibleIds.includes(entry.dataset.projectId);
+                entry.classList.toggle('is-filtered-out', !visible);
+                entry.classList.toggle('is-filter-match', Boolean(activeFilterIds) && visible);
+                if (visible) entry.classList.add('visible');
+            });
+
+            filterButtons.forEach((btn) => {
+                const key = btn.dataset.projectFilter;
+                const active = sameIds(filterGroups[key], visibleIds) &&
+                    (!activeFilterIds || filterLabels[key] === label || key === 'all');
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+
+            indexLinks.forEach((link) => {
+                const id = link.getAttribute('href').replace('#project-', '');
+                link.classList.toggle('is-muted', Boolean(activeFilterIds) && !visibleIds.includes(id));
+                link.classList.toggle('is-available', Boolean(activeFilterIds) && visibleIds.includes(id));
+            });
+
+            if (statusBar && statusText) {
+                const filtered = Boolean(activeFilterIds);
+                statusBar.hidden = !filtered;
+                statusText.textContent = filtered
+                    ? `Showing ${visibleIds.length} of ${caseEntries.length}${label ? ` · ${label}` : ''}`
+                    : '';
+            }
+
+            document.dispatchEvent(new CustomEvent('projects-filter-changed', { detail: { ids: visibleIds, label } }));
+
+            if (scroll && projectsSection) {
+                smoothScrollTo(projectsSection, 72);
+                if (!calm && activeFilterIds) {
+                    const first = caseEntries.find((entry) => entry.dataset.projectId === visibleIds[0]);
+                    if (first) window.setTimeout(() => pulseElement(first), 420);
+                }
+            }
+        };
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.projectFilter;
+                setProjectFilter(filterGroups[key], filterLabels[key], false);
+            });
+        });
+
+        clearFilterBtn?.addEventListener('click', () => setProjectFilter(null, null, false));
+
+        indexLinks.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                const entry = document.querySelector(link.getAttribute('href'));
+                if (!entry) return;
+                const id = entry.dataset.projectId;
+                if (activeFilterIds && entry.classList.contains('is-filtered-out')) {
+                    e.preventDefault();
+                    setProjectFilter(null, null, false);
+                    smoothScrollTo(entry, 96);
+                    pulseElement(entry);
+                }
+                window.projectsCarousel?.selectProject(id);
+            });
+        });
+
+        /* Skills → Projects: click any skill entry or "Used in" proof line. */
+        document.querySelectorAll('#skills [data-skill-id]').forEach((el) => {
+            const techId = el.dataset.skillId;
+            const name = el.textContent.trim();
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('title', `View projects using ${name}`);
+            const activate = () => {
+                const set = techToProjects.get(techId);
+                const ids = set ? orderedIds(set) : [];
+                setProjectFilter(ids, ids.length ? name : null, true);
+            };
+            el.addEventListener('click', activate);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activate();
+                }
+            });
+        });
+
+        const skillsAtlas = document.querySelector('.skills-atlas');
+        skillsAtlas?.addEventListener('click', (e) => {
+            const evidenceBtn = e.target.closest('.skills-evidence-link');
+            if (!evidenceBtn) return;
+            const ids = evidenceBtn.dataset.evidenceProjects.split(',').filter(Boolean);
+            setProjectFilter(ids, 'From Skills & Tools', true);
+        });
+    }
 })();
